@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Preparation Tracker — Day-Wise & Complete Syllabus</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #f0fdfa;
+      --primary-hover: #115e59;
+      --java: #0f766e;
+      --dsa: #b45309;
+      --sql: #1d4ed8;
+      --web: #0369a1;
+      --core: #be123c;
+      --apt: #6d28d9;
+      --success: #15803d;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 24px 20px;
+      border-bottom: 4px solid var(--primary);
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      border-color: rgba(255,255,255,0.2);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.16); }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #ffffff;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #14b8a6;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+    }
+
+    /* Study Process Banner */
+    .process-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+    .process-card h2 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .process-step strong { color: var(--text); display: block; }
+
+    /* Filters */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 14px 0;
+    }
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+    }
+    .filter-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      min-width: 240px;
+      background: var(--surface);
+    }
+
+    /* Week Accordion & Day Cards */
+    .week-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .week-header {
+      background: var(--surface-alt);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+    .week-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .week-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .badge.done {
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .day-list {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .day-card {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .day-card:last-child { border-bottom: none; }
+    .day-card.day-completed {
+      background: #f0fdf4;
+    }
+    .day-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .day-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .day-num {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+    .day-date {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .day-process-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .task-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .task-item:hover { border-color: #94a3b8; }
+    .task-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-item.checked span.task-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .subj-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 5px;
+      text-transform: uppercase;
+    }
+    .subj-java { background: #ccfbf1; color: var(--java); }
+    .subj-dsa { background: #fef3c7; color: var(--dsa); }
+    .subj-sql { background: #dbeafe; color: var(--sql); }
+    .subj-web { background: #e0f2fe; color: var(--web); }
+    .subj-core { background: #ffe4e6; color: var(--core); }
+    .subj-apt { background: #ede9fe; color: var(--apt); }
+
+    /* Master Syllabus Grid */
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .topic-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .topic-box h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .topic-list label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .topic-list input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+    }
+    .topic-list input:checked + span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .nav-bar, .controls, .header-actions { display: none; }
+      body { background: #fff; padding: 0; }
+      .week-section { break-inside: avoid; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>Fresher Software Developer — Study &amp; Placement Tracker</h1>
+          <p class="subtitle">Multi-Subject Daily Execution Plan &bull; Started 28.11.2026 &bull; GitHub: nelsi20/Job_Preparation</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-primary" onclick="window.print()">Print / Save Schedule PDF</button>
+          <button class="btn-outline" onclick="exportProgress()">Export Backup JSON</button>
+          <button class="btn-outline" onclick="resetAll()">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Overall Daily Tasks Completed</div>
+          <div class="stat-value" id="stat-tasks">0 / 0</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-tasks"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Days Fully Completed</div>
+          <div class="stat-value" id="stat-days">0 / 60 Days</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-days"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Master Syllabus Topics</div>
+          <div class="stat-value" id="stat-syllabus">0 / 0</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-syllabus"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Daily Study Formula</div>
+          <div class="stat-value" style="font-size: 1.05rem; margin-top: 6px;">4 Tracks / Day (3 Hrs)</div>
+          <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px;">Core + DSA + SQL/CS + Aptitude</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-daily" onclick="switchTab('daily')">Day-Wise Multi-Subject Schedule (28.11.26+)</button>
+        <button class="tab-btn" id="tab-syllabus" onclick="switchTab('syllabus')">Complete Topic Checklist (All 9 Subjects)</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Daily Studying Process Guide -->
+    <section class="process-card">
+      <h2>Daily Studying Process (Never Study a Single Subject All Day)</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <strong>1. Core Language / Web (50 Mins)</strong>
+          Read documentation/notes and write clean working code from scratch without copy-pasting.
+        </div>
+        <div class="process-step">
+          <strong>2. DSA Problem Solving (50 Mins)</strong>
+          Dry-run logic and edge cases on paper for 15 mins before coding in Java. Note Time &amp; Space complexity.
+        </div>
+        <div class="process-step">
+          <strong>3. SQL &amp; Core CS (40 Mins)</strong>
+          Execute queries in a live SQL workbench or write crisp 3-line interview answers for DBMS/OS/CN.
+        </div>
+        <div class="process-step">
+          <strong>4. Aptitude &amp; Git Commit (40 Mins)</strong>
+          Solve 10 timed quantitative/logical problems and push today's code to GitHub with a clear commit message.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: DAY-WISE SCHEDULE -->
+    <div id="view-daily">
+      <div class="controls">
+        <div class="filter-group">
+          <button class="filter-pill active" onclick="setFilter('all', this)">All Days</button>
+          <button class="filter-pill" onclick="setFilter('pending', this)">Pending Days</button>
+          <button class="filter-pill" onclick="setFilter('completed', this)">Completed Days</button>
+        </div>
+        <input type="search" id="search-daily" placeholder="Search topic, date (e.g. 05.12.26), or skill..." oninput="renderDailySchedule()" />
+      </div>
+
+      <div id="schedule-container"></div>
+    </div>
+
+    <!-- VIEW 2: COMPLETE TOPIC CHECKLIST -->
+    <div id="view-syllabus" class="hidden">
+      <div class="controls">
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Pre-loaded with your completed Java &amp; DSA milestones. Check off topics as you master them.</p>
+        <input type="search" id="search-syllabus" placeholder="Filter syllabus topics..." oninput="renderSyllabus()" />
+      </div>
+      <div class="syllabus-grid" id="syllabus-container"></div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY_DAILY = 'nelsi_job_prep_daily_v1';
+    const STORAGE_KEY_SYLLABUS = 'nelsi_job_prep_syllabus_v1';
+
+    let currentFilter = 'all';
+
+    // 12-Week Structured Day-Wise Plan starting 28.11.2026
+    const scheduleData = [
+      {
+        week: "Week 1 (28.11.26 – 04.12.26): Java Arrays & Strings, Complexity, SQL Basics & Percentages",
+        days: [
+          {
+            day: "Day 1", date: "28.11.26",
+            process: "Initialize local Git repo, push Day 1 Java matrix code to GitHub; analyze Big-O of 5 loops; solve 10 percentage Qs.",
+            tasks: [
+              { id: "d1_1", subj: "java", text: "Java: 2D & Multidimensional Arrays (traversal & matrix ops)" },
+              { id: "d1_2", subj: "dsa", text: "DSA: Big-O, Big-Ω, Big-Θ notation & complexity drills" },
+              { id: "d1_3", subj: "sql", text: "SQL: Database, DBMS vs RDBMS, Tables, Rows & Columns" },
+              { id: "d1_5", subj: "core", text: "Git & GitHub: git init, status, add, commit, branch & push to GitHub" },
+              { id: "d1_4", subj: "apt", text: "Aptitude: Percentages Basics & Fraction Equivalents (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 2", date: "29.11.26",
+            process: "Create 3 tables in SQL; implement array insert/delete at index; push code to GitHub.",
+            tasks: [
+              { id: "d2_1", subj: "java", text: "Java: Array Traversal, Searching, Sorting & Arrays utility class" },
+              { id: "d2_2", subj: "dsa", text: "DSA: Array Insertion, Deletion & In-place Reversal" },
+              { id: "d2_3", subj: "sql", text: "SQL: Data Types & DDL Commands (CREATE, ALTER, DROP)" },
+              { id: "d2_4", subj: "apt", text: "Aptitude: Profit, Loss & Marked Price Discounts (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 3", date: "30.11.26",
+            process: "Test == vs .equals(); dry-run Binary Search on paper; insert/update sample SQL rows.",
+            tasks: [
+              { id: "d3_1", subj: "java", text: "Java: String Creation, String Pool, Methods & Comparison" },
+              { id: "d3_2", subj: "dsa", text: "DSA: Linear Search & Binary Search (Iterative + Recursive)" },
+              { id: "d3_3", subj: "sql", text: "SQL: TRUNCATE & DML Commands (INSERT, UPDATE, DELETE)" },
+              { id: "d3_4", subj: "apt", text: "Aptitude: Ratio, Proportion & Partnership (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 4", date: "01.12.26",
+            process: "Benchmark String vs StringBuilder loop; solve 2 Two-Pointer array problems; run 8 SELECT queries.",
+            tasks: [
+              { id: "d4_1", subj: "java", text: "Java: String Immutability, StringBuilder & StringBuffer" },
+              { id: "d4_2", subj: "dsa", text: "DSA: Prefix Sum & Two Pointers Pattern (Arrays)" },
+              { id: "d4_3", subj: "sql", text: "SQL: DQL (SELECT) & WHERE Filtering Basics" },
+              { id: "d4_4", subj: "apt", text: "Aptitude: Averages, Ages & Mixtures (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 5", date: "02.12.26",
+            process: "Draw pass-by-value memory diagram; code Kadane's algorithm; practice SQL range filters.",
+            tasks: [
+              { id: "d5_1", subj: "java", text: "Java: Method Parameters, Overloading & Pass-by-Value" },
+              { id: "d5_2", subj: "dsa", text: "DSA: Sliding Window (Fixed) & Kadane's Algorithm" },
+              { id: "d5_3", subj: "sql", text: "SQL: Comparison, Logical Operators, IN & BETWEEN" },
+              { id: "d5_4", subj: "apt", text: "Aptitude: Time & Work — Efficiency & Man-Days (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 6", date: "03.12.26",
+            process: "Solve Valid Anagram & Palindrome using frequency array; write LIKE & ORDER BY queries.",
+            tasks: [
+              { id: "d6_1", subj: "java", text: "Java: Static vs Instance Methods, Varargs & Basic Recursion" },
+              { id: "d6_2", subj: "dsa", text: "DSA: String Character Counting, Palindrome & Anagram" },
+              { id: "d6_3", subj: "sql", text: "SQL: LIKE Wildcards, IS NULL & ORDER BY (ASC/DESC)" },
+              { id: "d6_4", subj: "apt", text: "Aptitude: Pipes & Cisterns (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 7", date: "04.12.26",
+            process: "Sunday Checkpoint: Use Git branches & Pull Requests for Contact Book CLI + 30-min timed review.",
+            tasks: [
+              { id: "d7_1", subj: "java", text: "Mini-Project: Console Contact Book (Java Arrays & Strings)" },
+              { id: "d7_5", subj: "core", text: "Git & GitHub: Feature Branching, Merge Conflicts & Pull Requests" },
+              { id: "d7_2", subj: "dsa", text: "Revision: Re-solve 3 hardest Week 1 Array/String problems" },
+              { id: "d7_3", subj: "sql", text: "Practice: 10 mixed DDL/DML/WHERE queries" },
+              { id: "d7_4", subj: "apt", text: "Mock: 30-Min Timed Quant Quiz (Percentages, Work, Ratios)" }
+            ]
+          }
+        ]
+      },
+      {
+        week: "Week 2 (05.12.26 – 11.12.26): Java OOP, Searching/Sorting, SQL Joins & Speed/Distance",
+        days: [
+          {
+            day: "Day 8", date: "05.12.26",
+            process: "Build Student class with overloaded constructors; reverse words in a string; write 6 aggregate queries.",
+            tasks: [
+              { id: "d8_1", subj: "java", text: "Java OOP: Class, Object, Fields, Constructor, this & static" },
+              { id: "d8_2", subj: "dsa", text: "DSA: Substrings, String Reversal & String Two Pointers" },
+              { id: "d8_3", subj: "sql", text: "SQL: Aggregate Functions (COUNT, SUM, AVG, MIN, MAX)" },
+              { id: "d8_4", subj: "apt", text: "Aptitude: Time, Speed & Distance Basics (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 9", date: "06.12.26",
+            process: "Organize classes into custom Java packages; trace binary search boundaries; test HAVING filters.",
+            tasks: [
+              { id: "d9_1", subj: "java", text: "Java OOP: Encapsulation, Access Modifiers & Packages" },
+              { id: "d9_2", subj: "dsa", text: "DSA: Binary Search Variations (First/Last Occurrence, Rotated)" },
+              { id: "d9_3", subj: "sql", text: "SQL: GROUP BY & HAVING Clauses" },
+              { id: "d9_4", subj: "apt", text: "Aptitude: Problems on Trains, Boats & Streams (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 10", date: "07.12.26",
+            process: "Code runtime polymorphism demo; trace sorting swaps; enforce Primary & Foreign keys in SQL.",
+            tasks: [
+              { id: "d10_1", subj: "java", text: "Java OOP: Inheritance, Method Overriding & Polymorphism" },
+              { id: "d10_2", subj: "dsa", text: "DSA: Bubble Sort, Selection Sort & Insertion Sort" },
+              { id: "d10_3", subj: "sql", text: "SQL: Constraints (PK, FK, Unique, Not Null, Check, Default)" },
+              { id: "d10_4", subj: "apt", text: "Aptitude: Number System, Remainders & Divisibility (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 11", date: "08.12.26",
+            process: "Draw Merge Sort recursion tree; write 6 multi-table JOIN queries; compare Abstract Class vs Interface.",
+            tasks: [
+              { id: "d11_1", subj: "java", text: "Java OOP: Abstraction, Abstract Class & Interfaces" },
+              { id: "d11_2", subj: "dsa", text: "DSA: Merge Sort & Quick Sort (Divide & Conquer)" },
+              { id: "d11_3", subj: "sql", text: "SQL: INNER JOIN & LEFT JOIN" },
+              { id: "d11_4", subj: "apt", text: "Aptitude: LCM & HCF Applications (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 12", date: "09.12.26",
+            process: "Model Library-Book composition; solve Sort Colors (Dutch National Flag); practice SELF JOIN.",
+            tasks: [
+              { id: "d12_1", subj: "java", text: "Java OOP: Composition, Association & Aggregation" },
+              { id: "d12_2", subj: "dsa", text: "DSA: Counting Sort & Dutch National Flag Problem" },
+              { id: "d12_3", subj: "sql", text: "SQL: RIGHT JOIN, FULL OUTER JOIN, SELF JOIN & CROSS JOIN" },
+              { id: "d12_4", subj: "apt", text: "Aptitude: Simple & Compound Interest (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 13", date: "10.12.26",
+            process: "Solve Two Sum & Duplicate Detection in O(n); write nested SQL subquery for 2nd highest salary.",
+            tasks: [
+              { id: "d13_1", subj: "java", text: "Java: Exception Handling (Errors vs Exceptions, try-catch-finally)" },
+              { id: "d13_2", subj: "dsa", text: "DSA: Hashing Basics, HashMap & HashSet (Two Sum)" },
+              { id: "d13_3", subj: "sql", text: "SQL: Subqueries, Correlated Subqueries & Nested Queries" },
+              { id: "d13_4", subj: "apt", text: "Aptitude: Permutations & Combinations (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 14", date: "11.12.26",
+            process: "Sunday Checkpoint: Build OOP Bank System, step through with IDE debugger, and write JUnit 5 tests.",
+            tasks: [
+              { id: "d14_1", subj: "java", text: "Mini-Project: OOP Bank System (Inheritance + Interfaces)" },
+              { id: "d14_5", subj: "core", text: "Testing & Debugging: IDE Breakpoints, Stack Traces & JUnit 5 Basics" },
+              { id: "d14_2", subj: "dsa", text: "Revision: Binary Search & Sorting Complexities" },
+              { id: "d14_3", subj: "sql", text: "Practice: 8 multi-table JOIN + Subquery problems" },
+              { id: "d14_4", subj: "apt", text: "Mock: 30-Min Speed & Number System Test" }
+            ]
+          }
+        ]
+      },
+      {
+        week: "Week 3 (12.12.26 – 18.12.26): Collections Framework, Linked Lists, Advanced SQL & Reasoning",
+        days: [
+          {
+            day: "Day 15", date: "12.12.26",
+            process: "Solve Group Anagrams; create SQL Views with conditional CASE columns; practice probability.",
+            tasks: [
+              { id: "d15_1", subj: "java", text: "Java: throw, throws, Checked/Unchecked & Custom Exceptions" },
+              { id: "d15_2", subj: "dsa", text: "DSA: Frequency Counting & Subarray Hashing Patterns" },
+              { id: "d15_3", subj: "sql", text: "SQL: CASE Statements & Views" },
+              { id: "d15_4", subj: "apt", text: "Aptitude: Probability Basics (Dice, Cards, Coins) (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 16", date: "13.12.26",
+            process: "Implement Singly Linked List from scratch; practice ROW_NUMBER() and RANK() window functions.",
+            tasks: [
+              { id: "d16_1", subj: "java", text: "Java Collections: Hierarchy, List, ArrayList & LinkedList" },
+              { id: "d16_2", subj: "dsa", text: "DSA: Singly Linked List (Node, Head, Traversal, Insert, Delete)" },
+              { id: "d16_3", subj: "sql", text: "SQL: Indexes, CTE (WITH clause) & Window Functions" },
+              { id: "d16_4", subj: "apt", text: "Reasoning: Blood Relations & Family Tree (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 17", date: "14.12.26",
+            process: "Compare ordering & complexity of Java Sets; write a SQL Stored Procedure.",
+            tasks: [
+              { id: "d17_1", subj: "java", text: "Java Collections: Set (HashSet, LinkedHashSet, TreeSet)" },
+              { id: "d17_2", subj: "dsa", text: "DSA: Doubly Linked List & Circular Linked List" },
+              { id: "d17_3", subj: "sql", text: "SQL: Stored Procedures, Functions & Triggers" },
+              { id: "d17_4", subj: "apt", text: "Reasoning: Coding-Decoding & Letter Series (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 18", date: "15.12.26",
+            process: "Trace fast/slow pointers for middle node; test ROLLBACK behavior in a live SQL transaction.",
+            tasks: [
+              { id: "d18_1", subj: "java", text: "Java Collections: Map (HashMap, LinkedHashMap, TreeMap)" },
+              { id: "d18_2", subj: "dsa", text: "DSA: Reverse Linked List & Find Middle Node" },
+              { id: "d18_3", subj: "sql", text: "SQL: Transactions (COMMIT, ROLLBACK, SAVEPOINT)" },
+              { id: "d18_4", subj: "apt", text: "Reasoning: Syllogisms & Linear Seating Arrangement (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 19", date: "16.12.26",
+            process: "Trace Floyd's Cycle Detection; inspect query plan with EXPLAIN; solve 2 Data Interpretation sets.",
+            tasks: [
+              { id: "d19_1", subj: "java", text: "Java Collections: Queue, Deque, PriorityQueue & Iterator" },
+              { id: "d19_2", subj: "dsa", text: "DSA: Detect Cycle in Linked List & Merge Sorted Lists" },
+              { id: "d19_3", subj: "sql", text: "SQL: Referential Integrity & Query Optimization Basics" },
+              { id: "d19_4", subj: "apt", text: "Aptitude: Data Interpretation — Tables & Bar Charts (2 Sets)" }
+            ]
+          },
+          {
+            day: "Day 20", date: "17.12.26",
+            process: "Sort custom Employee objects with Comparator; solve Valid Parentheses; map DBMS Keys.",
+            tasks: [
+              { id: "d20_1", subj: "java", text: "Java: Comparable, Comparator & Generics Basics" },
+              { id: "d20_2", subj: "dsa", text: "DSA: Stack Implementation, Push/Pop & Valid Parentheses" },
+              { id: "d20_3", subj: "core", text: "DBMS: Architecture, Data Models & Relational Keys (PK/FK/Candidate)" },
+              { id: "d20_4", subj: "apt", text: "Reasoning: Clocks, Calendars & Direction Sense (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 21", date: "18.12.26",
+            process: "Sunday Checkpoint: Build Task Manager CLI with Java Collections + 45-min DSA/SQL assessment.",
+            tasks: [
+              { id: "d21_1", subj: "java", text: "Mini-Project: Task Manager CLI (ArrayList + HashMap + Comparator)" },
+              { id: "d21_2", subj: "dsa", text: "Revision: Re-solve Reverse Linked List & Cycle Detection" },
+              { id: "d21_3", subj: "sql", text: "Practice: Window Functions & CTE Interview Queries" },
+              { id: "d21_4", subj: "apt", text: "Mock: 40-Min Mixed Quantitative & Logical Test" }
+            ]
+          }
+        ]
+      },
+      {
+        week: "Week 4 (19.12.26 – 25.12.26): Java 8+, Stacks/Queues/Trees, DBMS Normalization & Mocks",
+        days: [
+          {
+            day: "Day 22", date: "19.12.26",
+            process: "Code Next Greater Element using Monotonic Stack; draw ER diagram for E-commerce DB.",
+            tasks: [
+              { id: "d22_1", subj: "java", text: "Java: File Handling (FileReader/Writer, Buffered) & Serialization" },
+              { id: "d22_2", subj: "dsa", text: "DSA: Infix/Prefix/Postfix & Next Greater Element (Stack)" },
+              { id: "d22_3", subj: "core", text: "DBMS: ER Model, Cardinality (1:1, 1:N, M:N) & ER Diagrams" },
+              { id: "d22_4", subj: "apt", text: "Aptitude: Mixed Quantitative Speed Drill 1 (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 23", date: "20.12.26",
+            process: "Implement Queue using 2 Stacks; normalize an unnormalized invoice table step-by-step to 3NF.",
+            tasks: [
+              { id: "d23_1", subj: "java", text: "Java 8+: Lambdas, Functional Interfaces & Method References" },
+              { id: "d23_2", subj: "dsa", text: "DSA: Queue, Circular Queue, Deque & PriorityQueue" },
+              { id: "d23_3", subj: "core", text: "DBMS: Functional Dependency & Normalization (1NF, 2NF, 3NF)" },
+              { id: "d23_4", subj: "apt", text: "Reasoning: Circular Seating & Analytical Puzzles (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 24", date: "21.12.26",
+            process: "Refactor 5 loops into Java Streams; draw recursion call stack tree; summarize ACID properties.",
+            tasks: [
+              { id: "d24_1", subj: "java", text: "Java 8+: Stream API (filter, map, reduce, forEach) & Optional" },
+              { id: "d24_2", subj: "dsa", text: "DSA: Recursion Basics (Base Case, Factorial, Fibonacci)" },
+              { id: "d24_3", subj: "core", text: "DBMS: BCNF, Denormalization & ACID Properties" },
+              { id: "d24_4", subj: "apt", text: "Verbal: Reading Comprehension & Vocabulary (2 Passages)" }
+            ]
+          },
+          {
+            day: "Day 25", date: "22.12.26",
+            process: "Create worker threads with Runnable; code recursive string subsequences; compare Isolation levels.",
+            tasks: [
+              { id: "d25_1", subj: "java", text: "Java Multithreading: Process vs Thread, Runnable & Lifecycle" },
+              { id: "d25_2", subj: "dsa", text: "DSA: Array & String Recursion (Subsequences & Permutations)" },
+              { id: "d25_3", subj: "core", text: "DBMS: Concurrency, Serializability, Locks & Isolation Levels" },
+              { id: "d25_4", subj: "apt", text: "Verbal: Grammar, Error Spotting & Sentence Correction (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 26", date: "23.12.26",
+            process: "Code all 4 Binary Tree traversals; explain B-Tree index lookup vs full table scan.",
+            tasks: [
+              { id: "d26_1", subj: "java", text: "Java Multithreading: Synchronization, Deadlock & Executor Basics" },
+              { id: "d26_2", subj: "dsa", text: "DSA: Binary Tree & Traversals (Inorder, Preorder, Post, Level)" },
+              { id: "d26_3", subj: "core", text: "DBMS: Indexing (Clustered, Non-Clustered, B-Tree & Hash)" },
+              { id: "d26_4", subj: "apt", text: "Aptitude: Mixed Quantitative Speed Drill 2 (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 27", date: "24.12.26",
+            process: "Sketch JVM memory areas (Stack vs Heap); implement BST Search, Insert & Delete.",
+            tasks: [
+              { id: "d27_1", subj: "java", text: "JVM Basics: Architecture, Stack, Heap, Garbage Collection" },
+              { id: "d27_2", subj: "dsa", text: "DSA: Tree Height, Depth & Binary Search Tree (Search/Insert/Delete)" },
+              { id: "d27_3", subj: "core", text: "DBMS: Backup/Recovery, Security & Distributed DB Basics" },
+              { id: "d27_4", subj: "apt", text: "Mock: Full-Length 60-Min Aptitude Assessment 1" }
+            ]
+          },
+          {
+            day: "Day 28", date: "25.12.26",
+            process: "Month 1 Milestone: Connect Java app to MySQL via JDBC (PreparedStatement), write unit tests, and push to GitHub.",
+            tasks: [
+              { id: "d28_1", subj: "java", text: "Milestone Project: Java + MySQL JDBC CRUD App (Connection, PreparedStatement, ResultSet)" },
+              { id: "d28_2", subj: "dsa", text: "Revision: Binary Trees & Recursion Interview Problems" },
+              { id: "d28_3", subj: "core", text: "Testing & DB: Unit Testing DAO Methods + DBMS Top 25 Q&A" },
+              { id: "d28_4", subj: "apt", text: "Review: Analyze errors from Aptitude Mock Test 1" }
+            ]
+          }
+        ]
+      },
+      {
+        week: "Week 5 (26.12.26 – 01.01.27): HTML5 Mastery, Heaps & Graphs, OS Processes & Aptitude",
+        days: [
+          {
+            day: "Day 29", date: "26.12.26",
+            process: "Build clean HTML profile skeleton; solve Kth Largest Element using Min Heap; list OS system calls.",
+            tasks: [
+              { id: "d29_1", subj: "web", text: "HTML: Document Structure, Tags, Headings, Text & Lists" },
+              { id: "d29_2", subj: "dsa", text: "DSA: Min Heap, Max Heap & PriorityQueue Patterns" },
+              { id: "d29_3", subj: "core", text: "OS: Functions, Types of OS, Kernel & System Calls" },
+              { id: "d29_4", subj: "apt", text: "Aptitude: Ratios, Proportions & Mixtures Revision (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 30", date: "27.12.26",
+            process: "Build structured HTML table with colspan/rowspan; solve Top-K Frequent Elements; draw PCB diagram.",
+            tasks: [
+              { id: "d30_1", subj: "web", text: "HTML: Hyperlinks, Media (img, audio, video, iframe) & Tables" },
+              { id: "d30_2", subj: "dsa", text: "DSA: Heap Sort Basics & Top-K Frequent Elements" },
+              { id: "d30_3", subj: "core", text: "OS: Process States, PCB & Context Switching" },
+              { id: "d30_4", subj: "apt", text: "Aptitude: Relative Speed & Races (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 31", date: "28.12.26",
+            process: "Create registration form with HTML5 validation; build Graph Adjacency List in Java.",
+            tasks: [
+              { id: "d31_1", subj: "web", text: "HTML: Forms, Inputs, Select, Radio, Checkbox & Validation" },
+              { id: "d31_2", subj: "dsa", text: "DSA: Graph Basics, Vertices/Edges, Adjacency List & Matrix" },
+              { id: "d31_3", subj: "core", text: "OS: Threads, Multithreading, User vs Kernel Threads" },
+              { id: "d31_4", subj: "apt", text: "Aptitude: Work, Wages & Chain Rule (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 32", date: "29.12.26",
+            process: "Refactor div-heavy page into semantic HTML5; code Graph BFS; draw CPU scheduling Gantt charts.",
+            tasks: [
+              { id: "d32_1", subj: "web", text: "HTML: Semantic HTML5 (header, nav, main, section, article, footer)" },
+              { id: "d32_2", subj: "dsa", text: "DSA: Graph Traversal — Breadth-First Search (BFS)" },
+              { id: "d32_3", subj: "core", text: "OS: CPU Scheduling (FCFS, SJF, SRTF, Round Robin)" },
+              { id: "d32_4", subj: "apt", text: "Reasoning: Number Series & Analogy (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 33", date: "30.12.26",
+            process: "Audit HTML page for accessibility & SEO; solve Number of Islands using DFS.",
+            tasks: [
+              { id: "d33_1", subj: "web", text: "HTML: Block vs Inline, Entities, Accessibility & SEO Basics" },
+              { id: "d33_2", subj: "dsa", text: "DSA: Graph Traversal — Depth-First Search (DFS)" },
+              { id: "d33_3", subj: "core", text: "OS: Priority Scheduling & Synchronization (Mutex, Semaphore)" },
+              { id: "d33_4", subj: "apt", text: "Reasoning: Statement & Assumptions / Conclusions (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 34", date: "31.12.26",
+            process: "Style HTML registration page with external CSS; memorize the 4 necessary deadlock conditions.",
+            tasks: [
+              { id: "d34_1", subj: "web", text: "CSS: Selectors, Specificity, Cascade, Colors, Fonts & Borders" },
+              { id: "d34_2", subj: "dsa", text: "DSA: Shortest Path Basics (Unweighted BFS & Dijkstra Intro)" },
+              { id: "d34_3", subj: "core", text: "OS: Producer-Consumer, Reader-Writer & Deadlock Conditions" },
+              { id: "d34_4", subj: "apt", text: "Aptitude: Data Sufficiency Drill (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 35", date: "01.01.27",
+            process: "Sunday Checkpoint: Push multi-page semantic HTML/CSS portfolio skeleton to GitHub.",
+            tasks: [
+              { id: "d35_1", subj: "web", text: "Mini-Project: Multi-Page Semantic HTML/CSS Structure" },
+              { id: "d35_2", subj: "dsa", text: "Revision: Graph BFS/DFS & Heap PriorityQueue Problems" },
+              { id: "d35_3", subj: "core", text: "Revision: OS CPU Scheduling & Synchronization Q&A" },
+              { id: "d35_4", subj: "apt", text: "Mock: 30-Min Reasoning & Data Sufficiency Quiz" }
+            ]
+          }
+        ]
+      },
+      {
+        week: "Week 6 (02.01.27 – 08.01.27): CSS Layouts & Responsive Design, Greedy & DP, OS Memory",
+        days: [
+          {
+            day: "Day 36", date: "02.01.27",
+            process: "Inspect box-sizing in browser DevTools; solve 2 interval scheduling greedy problems.",
+            tasks: [
+              { id: "d36_1", subj: "web", text: "CSS: Box Model (Content, Padding, Border, Margin, box-sizing)" },
+              { id: "d36_2", subj: "dsa", text: "DSA: Greedy Concept & Activity Selection Problem" },
+              { id: "d36_3", subj: "core", text: "OS: Deadlock Prevention, Avoidance (Banker's) & Recovery" },
+              { id: "d36_4", subj: "apt", text: "Aptitude: Profit, Loss & Partnership Speed Drill (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 37", date: "03.01.27",
+            process: "Build sticky navbar & modal overlay using relative/absolute/fixed positioning and z-index.",
+            tasks: [
+              { id: "d37_1", subj: "web", text: "CSS: Display (block, inline, inline-block) & Positioning" },
+              { id: "d37_2", subj: "dsa", text: "DSA: Basic Greedy (Coin Change & Fractional Knapsack)" },
+              { id: "d37_3", subj: "core", text: "OS: Virtual Memory, Paging & Segmentation" },
+              { id: "d37_4", subj: "apt", text: "Aptitude: Mixtures & Alligations Speed Drill (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 38", date: "04.01.27",
+            process: "Build responsive card layout with Flexbox; solve Climbing Stairs with Memoization & Tabulation.",
+            tasks: [
+              { id: "d38_1", subj: "web", text: "CSS: Flexbox (Axes, justify-content, align-items, wrap, gap)" },
+              { id: "d38_2", subj: "dsa", text: "DSA: Dynamic Programming Intro — Memoization vs Tabulation" },
+              { id: "d38_3", subj: "core", text: "OS: Page Faults & Page Replacement (FIFO, LRU, Optimal)" },
+              { id: "d38_4", subj: "apt", text: "Aptitude: Permutations, Combinations & Probability (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 39", date: "05.01.27",
+            process: "Design dashboard wireframe using CSS Grid; calculate page faults on a reference string for LRU.",
+            tasks: [
+              { id: "d39_1", subj: "web", text: "CSS: CSS Grid (Rows, Columns, Grid Areas & Gap)" },
+              { id: "d39_2", subj: "dsa", text: "DSA: Basic DP — House Robber & 0/1 Knapsack Basics" },
+              { id: "d39_3", subj: "core", text: "OS: File Systems, File Allocation & Disk Scheduling (SCAN/SSTF)" },
+              { id: "d39_4", subj: "apt", text: "Reasoning: Complex Seating & Grid Puzzles (10 Qs)" }
+            ]
+          },
+          {
+            day: "Day 40", date: "06.01.27",
+            process: "Make portfolio mobile-responsive across 375px, 768px, and 1200px viewports.",
+            tasks: [
+              { id: "d40_1", subj: "web", text: "CSS: Responsive Design, Media Queries & Units (rem, em, vh/vw)" },
+              { id: "d40_2", subj: "dsa", text: "DSA: Basic DP — Longest Common Subsequence (LCS) Intro" },
+              { id: "d40_3", subj: "core", text: "OS: Cache, Buffer, Fragmentation, Thrashing & Boot Process" },
+              { id: "d40_4", subj: "apt", text: "Aptitude: Data Interpretation — Pie & Line Graphs (2 Sets)" }
+            ]
+          },
+          {
+            day: "Day 41", date: "07.01.27",
+            process: "Add CSS custom variables & hover transitions; memorize all 7 OSI layers with protocols.",
+            tasks: [
+              { id: "d41_1", subj: "web", text: "CSS: Pseudo-classes/elements, Transitions, Transform & Variables" },
+              { id: "d41_2", subj: "dsa", text: "DSA: Mixed Pattern Revision (Arrays, Hashing & Trees)" },
+              { id: "d41_3", subj: "core", text: "CN: Network Types (LAN/MAN/WAN), Topologies & OSI Model" },
+              { id: "d41_4", subj: "apt", text: "Mock: Full-Length 60-Min Aptitude Assessment 2" }
+            ]
+          },
+          {
+            day: "Day 42", date: "08.01.27",
+            process: "Sunday Checkpoint: Deploy responsive landing page on GitHub Pages; review OS & DP.",
+            tasks: [
+              { id: "d42_1", subj: "web", text: "Mini-Project: Deploy Responsive Portfolio Page on GitHub Pages" },
+              { id: "d42_2", subj: "dsa", text: "Revision: Greedy vs Dynamic Programming Problem Patterns" },
+              { id: "d42_3", subj: "core", text: "Revision: Complete OS Top 25 Interview Q&A" },
+              { id: "d42_4", subj: "apt", text: "Review: Analyze errors from Aptitude Mock Test 2" }
+            ]
+          }
+        ]
+      },
+      {
+        week: "Week 7 (09.01.27 – 15.01.27): JavaScript Core & DOM, Medium DSA, Computer Networks",
+        days: [
+          {
+            day: "Day 43", date: "09.01.27",
+            process: "Test JS type coercion edge cases in console; solve Longest Substring Without Repeating Chars.",
+            tasks: [
+              { id: "d43_1", subj: "web", text: "JS: JS vs Java, var/let/const, Data Types & Type Coercion" },
+              { id: "d43_2", subj: "dsa", text: "DSA: 2 Medium Sliding Window / Array Problems (Java)" },
+              { id: "d43_3", subj: "core", text: "CN: TCP/IP Model & Devices (Hub, Switch, Router, Gateway)" },
+              { id: "d43_4", subj: "apt", text: "Aptitude: Speed Math & Approximation Drill (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 44", date: "10.01.27",
+            process: "Practice ?? and ?. on nested JS objects; solve Koko Eating Bananas / Ship Packages.",
+            tasks: [
+              { id: "d44_1", subj: "web", text: "JS: Strict Equality, Nullish Coalescing, Optional Chaining & Loops" },
+              { id: "d44_2", subj: "dsa", text: "DSA: 2 Binary Search on Answer Problems (Java)" },
+              { id: "d44_3", subj: "core", text: "CN: MAC vs IP, IPv4/IPv6, Public/Private & Static/Dynamic IP" },
+              { id: "d44_4", subj: "apt", text: "Aptitude: Averages, Ratios & Percentages Mixed Drill (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 45", date: "11.01.27",
+            process: "Write a counter function showing JS lexical closure; explain what happens when you type a URL.",
+            tasks: [
+              { id: "d45_1", subj: "web", text: "JS: Arrow Functions, Default/Rest Params, Scope & Closures" },
+              { id: "d45_2", subj: "dsa", text: "DSA: 2 Linked List & Monotonic Stack Problems (Java)" },
+              { id: "d45_3", subj: "core", text: "CN: Protocols (HTTP/S, FTP, SMTP, POP3, IMAP, DNS, DHCP, SSH)" },
+              { id: "d45_4", subj: "apt", text: "Reasoning: Syllogisms & Venn Diagrams Speed Drill (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 46", date: "12.01.27",
+            process: "Transform JSON datasets using chained map/filter/reduce; draw TCP 3-way handshake.",
+            tasks: [
+              { id: "d46_1", subj: "web", text: "JS: Arrays (map, filter, reduce, find, some, every, slice/splice)" },
+              { id: "d46_2", subj: "dsa", text: "DSA: 2 Binary Tree / BST Medium Problems (Java)" },
+              { id: "d46_3", subj: "core", text: "CN: Transport Layer — TCP vs UDP, 3-Way Handshake & Ports" },
+              { id: "d46_4", subj: "apt", text: "Reasoning: Clocks, Calendars & Cubes Drill (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 47", date: "13.01.27",
+            process: "Practice object destructuring & template literals; explain how ARP resolves IP to MAC.",
+            tasks: [
+              { id: "d47_1", subj: "web", text: "JS: Objects, Destructuring, Spread Operator & String Methods" },
+              { id: "d47_2", subj: "dsa", text: "DSA: 2 Hashing & PriorityQueue Medium Problems (Java)" },
+              { id: "d47_3", subj: "core", text: "CN: Network Layer — Routing, Packets, Subnetting, ARP, NAT" },
+              { id: "d47_4", subj: "apt", text: "Verbal: Para Jumbles & Sentence Completion (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 48", date: "14.01.27",
+            process: "Add live JS form validation to your HTML form; summarize HTTPS SSL/TLS handshake steps.",
+            tasks: [
+              { id: "d48_1", subj: "web", text: "JS: DOM Selection, Manipulating HTML/CSS, Events & Forms" },
+              { id: "d48_2", subj: "dsa", text: "DSA: 2 Graph BFS/DFS Medium Problems (Java)" },
+              { id: "d48_3", subj: "core", text: "CN: Application Layer & Security (SSL/TLS, Firewall, VPN, Auth)" },
+              { id: "d48_4", subj: "apt", text: "Mock: Full-Length 60-Min Aptitude Assessment 3" }
+            ]
+          },
+          {
+            day: "Day 49", date: "15.01.27",
+            process: "Sunday Checkpoint: Build interactive JS Expense Tracker with DOM events and push to GitHub.",
+            tasks: [
+              { id: "d49_1", subj: "web", text: "Mini-Project: Interactive JS Expense Tracker (DOM + Events)" },
+              { id: "d49_2", subj: "dsa", text: "Revision: Review all 12 medium problems solved in Week 7" },
+              { id: "d49_3", subj: "core", text: "Revision: Complete Computer Networks Top 25 Interview Q&A" },
+              { id: "d49_4", subj: "apt", text: "Review: Analyze errors from Aptitude Mock Test 3" }
+            ]
+          }
+        ]
+      },
+      {
+        week: "Week 8 (16.01.27 – 22.01.27): Async JS & Internals, Timed Coding & Capstone Build",
+        days: [
+          {
+            day: "Day 50", date: "16.01.27",
+            process: "Convert callback chain to async/await with try/catch; solve 2 DSA problems under strict timer.",
+            tasks: [
+              { id: "d50_1", subj: "web", text: "JS: Sync vs Async, Callbacks, Promises & async/await" },
+              { id: "d50_2", subj: "dsa", text: "DSA: Timed 45-Min Coding Set (1 Easy + 1 Medium Array)" },
+              { id: "d50_3", subj: "core", text: "Core CS: DBMS Rapid Revision (Normalization, ACID, Indexes)" },
+              { id: "d50_4", subj: "apt", text: "Aptitude: Quantitative & Logical Speed Drill (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 51", date: "17.01.27",
+            process: "Fetch live data from a public JSON API and render cards in DOM; revise OS memory formulas.",
+            tasks: [
+              { id: "d51_1", subj: "web", text: "JS: fetch(), JSON Parsing & REST API Integration" },
+              { id: "d51_2", subj: "dsa", text: "DSA: Timed 45-Min Coding Set (Strings & Hashing)" },
+              { id: "d51_3", subj: "core", text: "Core CS: OS Rapid Revision (Scheduling, Deadlock, Paging)" },
+              { id: "d51_4", subj: "apt", text: "Aptitude: Data Interpretation Speed Drill (2 Sets)" }
+            ]
+          },
+          {
+            day: "Day 52", date: "18.01.27",
+            process: "Trace microtask vs macrotask queue order in JS; explain Event Loop clearly.",
+            tasks: [
+              { id: "d52_1", subj: "web", text: "JS: Execution Context, Call Stack, Hoisting & Event Loop" },
+              { id: "d52_2", subj: "dsa", text: "DSA: Timed 45-Min Coding Set (Trees & Recursion)" },
+              { id: "d52_3", subj: "core", text: "Core CS: CN Rapid Revision (OSI, TCP/UDP, DNS, HTTPS)" },
+              { id: "d52_4", subj: "apt", text: "Aptitude: Verbal & Critical Reasoning Speed Drill (15 Qs)" }
+            ]
+          },
+          {
+            day: "Day 53", date: "19.01.27",
+            process: "Debug Network/Console tabs in browser DevTools; implement event delegation; persist settings in localStorage.",
+            tasks: [
+              { id: "d53_1", subj: "web", text: "JS & Debugging: Event Delegation, Storage & Browser DevTools Debugging" },
+              { id: "d53_2", subj: "dsa", text: "DSA: Timed 45-Min Coding Set (Greedy & Basic DP)" },
+              { id: "d53_3", subj: "sql", text: "SQL: 10 Hard Interview Queries (Joins, Window, Subqueries)" },
+              { id: "d53_4", subj: "apt", text: "Mock: Company-Pattern Assessment (TCS NQT / Infosys)" }
+            ]
+          },
+          {
+            day: "Day 54", date: "20.01.27",
+            process: "Build Java REST API endpoints backed by JDBC DAO classes and MySQL; test GET/POST/PUT/DELETE requests.",
+            tasks: [
+              { id: "d54_1", subj: "java", text: "REST API + JDBC: Build Java REST Endpoints (GET, POST, PUT, DELETE) + JDBC DAO" },
+              { id: "d54_2", subj: "dsa", text: "DSA: Revise Top 20 Must-Know Placement Coding Patterns" },
+              { id: "d54_3", subj: "core", text: "API Testing: Test REST Endpoints & JSON Payloads (Postman / curl)" },
+              { id: "d54_4", subj: "apt", text: "Aptitude: Formula & Shortcut Sheet Revision" }
+            ]
+          },
+          {
+            day: "Day 55", date: "21.01.27",
+            process: "Connect HTML/CSS/JS frontend (fetch API) to Java REST API + JDBC database; debug & test full CRUD flow.",
+            tasks: [
+              { id: "d55_1", subj: "web", text: "Full-Stack Integration: Connect HTML/JS Frontend to Java REST API + JDBC DB" },
+              { id: "d55_2", subj: "dsa", text: "DSA: Timed 60-Min Coding Mock (3 Placement Problems)" },
+              { id: "d55_3", subj: "sql", text: "Testing & Debugging: End-to-End CRUD, Edge Cases & Error Handling" },
+              { id: "d55_4", subj: "apt", text: "Mock: Full-Length Placement Mock Test 4" }
+            ]
+          },
+          {
+            day: "Day 56", date: "22.01.27",
+            process: "Month 2 Milestone: Push Full-Stack REST + JDBC Project to GitHub (.gitignore, clean commits, README) & update resume.",
+            tasks: [
+              { id: "d56_1", subj: "web", text: "Git & GitHub: Push Full-Stack REST + JDBC Project (.gitignore, README, Screenshots)" },
+              { id: "d56_2", subj: "java", text: "Portfolio: Update Resume & GitHub Profile (nelsi20)" },
+              { id: "d56_3", subj: "core", text: "Mock Interview: Explain Frontend → REST API → JDBC → MySQL Data Flow" },
+              { id: "d56_4", subj: "apt", text: "Final Check: Complete Syllabus Audit & Placement Readiness" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Complete 9-Subject Syllabus from user's PDF checklist (with initial checkmarks preserved)
+    const syllabusData = [
+      {
+        category: "1. Java (Core to Java 8+ & JVM)",
+        items: [
+          { text: "A. Java Fundamentals (JDK, JRE, JVM, main, comments)", done: true },
+          { text: "B. Variables & Data Types (Primitives, Reference, Widening, var)", done: true },
+          { text: "B. Narrowing Type Casting", done: false },
+          { text: "C. Operators (Arithmetic, Logical, Bitwise, Shift, Precedence)", done: true },
+          { text: "D. Input & Output (Scanner, BufferedReader, System.out)", done: true },
+          { text: "D. Command-line arguments", done: false },
+          { text: "E. Conditional Statements (if-else, Enhanced switch)", done: true },
+          { text: "E. Nested if, else-if, classic switch", done: false },
+          { text: "F. Loops (for, while, do-while, nested, break, continue)", done: true },
+          { text: "G. 1D Arrays & For-Each loops", done: true },
+          { text: "G. 2D/Multidimensional Arrays, Searching, Sorting, Arrays class", done: false },
+          { text: "H. Strings (Immutability, StringBuilder, StringBuffer)", done: false },
+          { text: "I. Methods (Overloading, Pass-by-value, Static, Recursion, Varargs)", done: false },
+          { text: "J. OOP (Class, Object, Constructor, this, static, Encapsulation)", done: false },
+          { text: "J. OOP (Inheritance, Polymorphism, Abstraction, Interfaces, Composition)", done: false },
+          { text: "K. Packages & Imports", done: false },
+          { text: "L. Exception Handling (try-catch-finally, throw/throws, Custom)", done: false },
+          { text: "M. Collections (List, Set, Map, Queue, Deque, Comparable/Comparator)", done: false },
+          { text: "N. Generics (Classes, Methods, Interfaces, Wildcards)", done: false },
+          { text: "O. File Handling & Serialization", done: false },
+          { text: "P. Java 8+ (Lambdas, Functional Interfaces, Streams, Optional)", done: false },
+          { text: "Q. Multithreading (Thread, Runnable, Synchronization, Deadlock, Executor)", done: false },
+          { text: "R. JVM Basics (Stack, Heap, Garbage Collection, Class Loading)", done: false }
+        ]
+      },
+      {
+        category: "2. HTML5",
+        items: [
+          { text: "Fundamentals (Structure, Elements, Tags, Attributes, Comments)", done: false },
+          { text: "Text & Lists (Headings, Paragraphs, strong, em, ul/ol)", done: false },
+          { text: "Links & Media (Hyperlinks, Images, Audio, Video, iframe)", done: false },
+          { text: "Tables (Table, Row, Header, Cell, Colspan, Rowspan)", done: false },
+          { text: "Forms (Input, Textarea, Select, Radio, Checkbox, Labels, Validation)", done: false },
+          { text: "Semantic HTML5 (header, nav, main, section, article, aside, footer)", done: false },
+          { text: "Important Concepts (Block vs Inline, Entities, Accessibility, SEO, id vs class)", done: false }
+        ]
+      },
+      {
+        category: "3. CSS3",
+        items: [
+          { text: "Fundamentals (Inline/Internal/External, Selectors, Specificity, Cascade)", done: false },
+          { text: "Basic Styling (Colors, Background, Fonts, Text, Borders, Shadows, Opacity)", done: false },
+          { text: "Box Model (Content, Padding, Border, Margin, box-sizing)", done: false },
+          { text: "Display & Positioning (Block, Inline, Relative, Absolute, Fixed, Sticky, z-index)", done: false },
+          { text: "Flexbox (Main/Cross axis, justify-content, align-items, wrap, gap)", done: false },
+          { text: "CSS Grid (Grid container, Rows, Columns, Grid areas, Gap)", done: false },
+          { text: "Responsive Design (Media queries, Mobile-first, %, rem, em, vh, vw)", done: false },
+          { text: "Advanced Basics (Pseudo-classes/elements, Transitions, Transform, Variables)", done: false }
+        ]
+      },
+      {
+        category: "4. JavaScript",
+        items: [
+          { text: "Fundamentals (JS vs Java, var/let/const, Data Types, Coercion)", done: false },
+          { text: "Operators & Control Flow (Strict equality, Nullish coalescing, Optional chaining)", done: false },
+          { text: "Functions (Arrow functions, Default/Rest params, Scope, Closures)", done: false },
+          { text: "Arrays (push/pop, slice/splice, map, filter, reduce, find, sort)", done: false },
+          { text: "Objects & Strings (Destructuring, Spread, Template literals)", done: false },
+          { text: "DOM & Events (Selecting, Changing HTML/CSS, Event Listeners, Forms)", done: false },
+          { text: "Async JS (Callbacks, Promises, async/await, fetch, JSON, APIs)", done: false },
+          { text: "Internals (Execution Context, Call Stack, Hoisting, Event Loop, Storage)", done: false }
+        ]
+      },
+      {
+        category: "5. SQL",
+        items: [
+          { text: "Basics (Database, DBMS, RDBMS, Tables, Rows, Columns, Data Types)", done: false },
+          { text: "DDL & DML (CREATE, ALTER, DROP, TRUNCATE, INSERT, UPDATE, DELETE)", done: false },
+          { text: "DQL, Filtering & Sorting (SELECT, WHERE, IN, BETWEEN, LIKE, IS NULL, ORDER BY)", done: false },
+          { text: "Aggregates & Grouping (COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING)", done: false },
+          { text: "Constraints (Primary Key, Foreign Key, Unique, Not Null, Check, Default)", done: false },
+          { text: "Joins (INNER, LEFT, RIGHT, FULL OUTER, SELF, CROSS JOIN)", done: false },
+          { text: "Advanced SQL (Subqueries, CASE, Views, Indexes, CTE, Window Functions)", done: false },
+          { text: "Procedures & Transactions (Stored Procedures, Triggers, COMMIT, ROLLBACK)", done: false }
+        ]
+      },
+      {
+        category: "6. Data Structures & Algorithms (DSA)",
+        items: [
+          { text: "A. Complexity Analysis (Algorithm, Time & Space Complexity)", done: true },
+          { text: "A. Asymptotic Notations (Big-O, Big-Ω, Big-Θ)", done: false },
+          { text: "B. Arrays (Prefix Sum, Two Pointers, Sliding Window, Kadane's)", done: false },
+          { text: "C. Strings (Frequency, Palindrome, Anagram, Substrings)", done: false },
+          { text: "D. Searching & E. Sorting (Binary Search, Merge Sort, Quick Sort)", done: false },
+          { text: "F. Linked List (Singly, Doubly, Reverse, Detect Cycle, Find Middle)", done: false },
+          { text: "G. Stack & H. Queue (Valid Parentheses, Next Greater, Circular Queue, Deque)", done: false },
+          { text: "I. Hashing & J. Recursion (HashMap/Set, Two Sum, Base/Recursive Cases)", done: false },
+          { text: "K. Trees & L. Heaps (Binary Tree Traversals, BST, Min/Max Heap)", done: false },
+          { text: "M. Graphs, N. DP & O. Greedy (BFS, DFS, Memoization, Tabulation, Activity Selection)", done: false }
+        ]
+      },
+      {
+        category: "7. DBMS",
+        items: [
+          { text: "Fundamentals & Data Models (DBMS vs RDBMS, Architecture, Relational Model)", done: false },
+          { text: "Keys & ER Model (Super, Candidate, Primary, Foreign Key, Cardinality)", done: false },
+          { text: "Normalization (Functional Dependency, 1NF, 2NF, 3NF, BCNF)", done: false },
+          { text: "Transactions & Concurrency (ACID, Serializability, Locking, Isolation Levels)", done: false },
+          { text: "Indexing & Advanced (Clustered/Non-Clustered, B-Tree, Query Optimization)", done: false }
+        ]
+      },
+      {
+        category: "8. Operating Systems (OS)",
+        items: [
+          { text: "Fundamentals, Processes & Threads (Kernel, System Calls, PCB, Context Switch)", done: false },
+          { text: "CPU Scheduling (FCFS, SJF, SRTF, Round Robin, Priority)", done: false },
+          { text: "Synchronization & Deadlock (Mutex, Semaphore, 4 Conditions, Banker's)", done: false },
+          { text: "Memory & Storage (Virtual Memory, Paging, LRU/FIFO, Disk Scheduling)", done: false }
+        ]
+      },
+      {
+        category: "9. Computer Networks (CN)",
+        items: [
+          { text: "Fundamentals & Models (LAN/MAN/WAN, Topologies, 7-Layer OSI, TCP/IP)", done: false },
+          { text: "Devices & Addressing (Switch, Router, MAC, IPv4/IPv6, Public/Private IP)", done: false },
+          { text: "Protocols & Transport (HTTP/S, DNS, DHCP, TCP 3-Way Handshake, UDP, Ports)", done: false },
+          { text: "Network Layer & Security (Routing, Subnetting, ARP, NAT, SSL/TLS, Firewall, VPN)", done: false }
+        ]
+      },
+      {
+        category: "10. Full-Stack Integration, Testing & Git/GitHub",
+        items: [
+          { text: "Git & GitHub: init, clone, add, commit, status, log, .gitignore", done: false },
+          { text: "Git & GitHub: Branching, Merging, Resolving Conflicts & Pull Requests", done: false },
+          { text: "JDBC: DriverManager, Connection, Statement vs PreparedStatement, ResultSet", done: false },
+          { text: "REST API + JDBC: HTTP Methods (GET/POST/PUT/DELETE), JSON, DAO Pattern", done: false },
+          { text: "Full-Stack Connection: Frontend (HTML/JS fetch) ↔ Java REST API ↔ MySQL DB", done: false },
+          { text: "Debugging: IDE Breakpoints, Step Over/Into, Reading Stack Traces & DevTools", done: false },
+          { text: "Testing: Unit Testing (JUnit 5 assertions), Edge Cases & REST API Testing", done: false }
+        ]
+      }
+    ];
+
+    function loadDailyState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_DAILY)) || {};
+      } catch { return {}; }
+    }
+
+    function saveDailyState(state) {
+      localStorage.setItem(STORAGE_KEY_DAILY, JSON.stringify(state));
+      updateStats();
+    }
+
+    function loadSyllabusState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SYLLABUS));
+        if (saved) return saved;
+      } catch {}
+      const initial = {};
+      syllabusData.forEach((cat, cIdx) => {
+        cat.items.forEach((item, iIdx) => {
+          if (item.done) initial[`${cIdx}_${iIdx}`] = true;
+        });
+      });
+      return initial;
+    }
+
+    function saveSyllabusState(state) {
+      localStorage.setItem(STORAGE_KEY_SYLLABUS, JSON.stringify(state));
+      updateStats();
+    }
+
+    function toggleDailyTask(taskId) {
+      const state = loadDailyState();
+      state[taskId] = !state[taskId];
+      if (!state[taskId]) delete state[taskId];
+      saveDailyState(state);
+      renderDailySchedule();
+    }
+
+    function toggleSyllabusItem(key) {
+      const state = loadSyllabusState();
+      state[key] = !state[key];
+      if (!state[key]) delete state[key];
+      saveSyllabusState(state);
+      updateStats();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderDailySchedule();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tab-daily').classList.toggle('active', tab === 'daily');
+      document.getElementById('tab-syllabus').classList.toggle('active', tab === 'syllabus');
+      document.getElementById('view-daily').classList.toggle('hidden', tab !== 'daily');
+      document.getElementById('view-syllabus').classList.toggle('hidden', tab !== 'syllabus');
+    }
+
+    function renderDailySchedule() {
+      const container = document.getElementById('schedule-container');
+      const query = document.getElementById('search-daily').value.toLowerCase().trim();
+      const state = loadDailyState();
+      container.innerHTML = '';
+
+      scheduleData.forEach((weekObj, wIdx) => {
+        const filteredDays = weekObj.days.filter(d => {
+          const allChecked = d.tasks.every(t => !!state[t.id]);
+          if (currentFilter === 'completed' && !allChecked) return false;
+          if (currentFilter === 'pending' && allChecked) return false;
+
+          if (!query) return true;
+          const matchDay = d.day.toLowerCase().includes(query) || d.date.toLowerCase().includes(query);
+          const matchTask = d.tasks.some(t => t.text.toLowerCase().includes(query));
+          return matchDay || matchTask;
+        });
+
+        if (filteredDays.length === 0) return;
+
+        let weekTasksTotal = 0;
+        let weekTasksDone = 0;
+        weekObj.days.forEach(d => {
+          d.tasks.forEach(t => {
+            weekTasksTotal++;
+            if (state[t.id]) weekTasksDone++;
+          });
+        });
+
+        const section = document.createElement('div');
+        section.className = 'week-section';
+
+        const header = document.createElement('div');
+        header.className = 'week-header';
+        header.innerHTML = `
+          <div class="week-title">${weekObj.week}</div>
+          <div class="week-meta">
+            <span class="badge ${weekTasksDone === weekTasksTotal ? 'done' : ''}">${weekTasksDone} / ${weekTasksTotal} Tasks</span>
+          </div>
+        `;
+
+        const dayList = document.createElement('div');
+        dayList.className = 'day-list';
+
+        header.onclick = () => {
+          dayList.classList.toggle('hidden');
+        };
+
+        filteredDays.forEach(d => {
+          const isDayDone = d.tasks.every(t => !!state[t.id]);
+          const card = document.createElement('div');
+          card.className = `day-card ${isDayDone ? 'day-completed' : ''}`;
+
+          const tasksHtml = d.tasks.map(t => {
+            const checked = !!state[t.id];
+            return `
+              <label class="task-item ${checked ? 'checked' : ''}">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" />
+                <span class="task-text"><span class="subj-pill subj-${t.subj}">${t.subj}</span>${t.text}</span>
+              </label>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="day-top">
+              <div class="day-heading">
+                <span class="day-num">${d.day}</span>
+                <span class="day-date">${d.date}</span>
+              </div>
+              <span class="badge ${isDayDone ? 'done' : ''}">${isDayDone ? 'Completed' : 'In Progress'}</span>
+            </div>
+            <div class="day-process-note"><strong>Studying Process:</strong> ${d.process}</div>
+            <div class="task-items">${tasksHtml}</div>
+          `;
+          dayList.appendChild(card);
+        });
+
+        section.appendChild(header);
+        section.appendChild(dayList);
+        container.appendChild(section);
+      });
+    }
+
+    function renderSyllabus() {
+      const container = document.getElementById('syllabus-container');
+      const query = document.getElementById('search-syllabus').value.toLowerCase().trim();
+      const state = loadSyllabusState();
+      container.innerHTML = '';
+
+      syllabusData.forEach((cat, cIdx) => {
+        const visibleItems = cat.items
+          .map((item, iIdx) => ({ ...item, key: `${cIdx}_${iIdx}` }))
+          .filter(item => !query || item.text.toLowerCase().includes(query) || cat.category.toLowerCase().includes(query));
+
+        if (visibleItems.length === 0) return;
+
+        const doneCount = cat.items.filter((_, iIdx) => !!state[`${cIdx}_${iIdx}`]).length;
+        const box = document.createElement('div');
+        box.className = 'topic-box';
+
+        const listHtml = visibleItems.map(item => {
+          const checked = !!state[item.key];
+          return `
+            <li>
+              <label>
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSyllabusItem('${item.key}')" />
+                <span>${item.text}</span>
+              </label>
+            </li>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <h3>
+            <span>${cat.category}</span>
+            <span class="badge ${doneCount === cat.items.length ? 'done' : ''}">${doneCount}/${cat.items.length}</span>
+          </h3>
+          <ul class="topic-list">${listHtml}</ul>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function updateStats() {
+      const dailyState = loadDailyState();
+      let totalTasks = 0, doneTasks = 0, totalDays = 0, doneDays = 0;
+
+      scheduleData.forEach(w => {
+        w.days.forEach(d => {
+          totalDays++;
+          let dayAllDone = true;
+          d.tasks.forEach(t => {
+            totalTasks++;
+            if (dailyState[t.id]) {
+              doneTasks++;
+            } else {
+              dayAllDone = false;
+            }
+          });
+          if (dayAllDone) doneDays++;
+        });
+      });
+
+      const sylState = loadSyllabusState();
+      let totalSyl = 0, doneSyl = 0;
+      syllabusData.forEach((cat, cIdx) => {
+        cat.items.forEach((_, iIdx) => {
+          totalSyl++;
+          if (sylState[`${cIdx}_${iIdx}`]) doneSyl++;
+        });
+      });
+
+      document.getElementById('stat-tasks').textContent = `${doneTasks} / ${totalTasks}`;
+      document.getElementById('bar-tasks').style.width = `${totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0}%`;
+
+      document.getElementById('stat-days').textContent = `${doneDays} / ${totalDays} Days`;
+      document.getElementById('bar-days').style.width = `${totalDays ? Math.round((doneDays / totalDays) * 100) : 0}%`;
+
+      document.getElementById('stat-syllabus').textContent = `${doneSyl} / ${totalSyl}`;
+      document.getElementById('bar-syllabus').style.width = `${totalSyl ? Math.round((doneSyl / totalSyl) * 100) : 0}%`;
+    }
+
+    function exportProgress() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        daily: loadDailyState(),
+        syllabus: loadSyllabusState()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'job_preparation_progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAll() {
+      if (confirm('Reset all daily checkboxes and restore initial syllabus checkmarks?')) {
+        localStorage.removeItem(STORAGE_KEY_DAILY);
+        localStorage.removeItem(STORAGE_KEY_SYLLABUS);
+        renderDailySchedule();
+        renderSyllabus();
+        updateStats();
+      }
+    }
+
+    // Initialize
+    renderDailySchedule();
+    renderSyllabus();
+    updateStats();
+  </script>
+</body>
+</html>
