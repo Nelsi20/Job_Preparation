@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelsi's Master Preparation Checklist — Software, Hardware & Govt Exams (2027 Batch)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #1e40af;
+    --primary-bg: #dbeafe;
+    --soft-color: #0f766e;
+    --soft-bg: #ccfbf1;
+    --hard-color: #c2410c;
+    --hard-bg: #ffedd5;
+    --apt-color: #4338ca;
+    --apt-bg: #e0e7ff;
+    --exam-color: #7e22ce;
+    --exam-bg: #f3e8ff;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 64px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #115e59 100%);
+    color: #ffffff;
+    padding: 26px 20px 24px;
+    border-bottom: 3px solid #38bdf8;
+  }
+
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .header-badge {
+    background: rgba(255, 255, 255, 0.14);
+    color: #e0f2fe;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+
+  h1 {
+    font-size: 1.62rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-light {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-light:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-danger {
+    background: rgba(225, 29, 72, 0.24);
+    color: #fecdd3;
+    border: 1px solid rgba(244, 63, 94, 0.45);
+  }
+
+  .btn-danger:hover {
+    background: rgba(225, 29, 72, 0.4);
+  }
+
+  /* Overall Progress Card */
+  .overall-progress-card {
+    background: rgba(15, 23, 42, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 18px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+  }
+
+  .progress-stats {
+    color: #7dd3fc;
+    font-weight: 700;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1240px;
+    margin: 22px auto 0;
+    padding: 0 20px;
+  }
+
+  /* 4 Core Pillar Summary Cards */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .pillar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  }
+
+  .pillar-card.active-pillar {
+    border: 2px solid var(--primary);
+    background: #eff6ff;
+  }
+
+  .pillar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .pillar-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .pillar-pct {
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .pillar-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .pillar-desc {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .mini-track {
+    width: 100%;
+    height: 7px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .mini-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Navigation & Filters */
+  .controls-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .tab-group-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .tab-btn {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  .search-input {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    flex: 1;
+    min-width: 240px;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.14);
+  }
+
+  .filter-selects {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .select-filter {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: #ffffff;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* Pillar Divider Banner */
+  .pillar-banner {
+    margin: 26px 0 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .banner-apt { background: #eef2ff; border-left: 5px solid #4338ca; color: #1e1b4b; }
+  .banner-soft { background: #f0fdfa; border-left: 5px solid #0f766e; color: #134e4a; }
+  .banner-hard { background: #fff7ed; border-left: 5px solid #c2410c; color: #7c2d12; }
+  .banner-exam { background: #faf5ff; border-left: 5px solid #7e22ce; color: #3b0764; }
+
+  .pillar-banner h2 {
+    font-size: 1.12rem;
+    font-weight: 800;
+  }
+
+  .pillar-banner p {
+    font-size: 0.82rem;
+    opacity: 0.9;
+  }
+
+  /* Section Cards */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 13px 18px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-header:hover {
+    background: #f8fafc;
+  }
+
+  .section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cat-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .pill-apt { background: var(--apt-bg); color: var(--apt-color); }
+  .pill-soft { background: var(--soft-bg); color: var(--soft-color); }
+  .pill-hard { background: var(--hard-bg); color: var(--hard-color); }
+  .pill-exam { background: var(--exam-bg); color: var(--exam-color); }
+
+  .section-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .section-body {
+    padding: 12px 18px 16px;
+  }
+
+  .section-card.collapsed .section-body {
+    display: none;
+  }
+
+  .resource-strip {
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.79rem;
+    color: var(--text-muted);
+  }
+
+  .resource-strip strong {
+    color: var(--text);
+  }
+
+  /* Individual Topic Checkboxes */
+  .topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .topic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .topic-item:hover {
+    background: #f8fafc;
+    border-color: var(--border);
+  }
+
+  .topic-item.checked {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+  }
+
+  .topic-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--success);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .topic-content {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .topic-main {
+    font-size: 0.91rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .topic-item.checked .topic-main {
+    text-decoration: line-through;
+    color: var(--success);
+  }
+
+  .topic-sub {
+    font-size: 0.81rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .topic-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+  }
+
+  .tag {
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .tag-priority { background: #fee2e2; color: #b91c1c; }
+  .tag-common { background: #e0f2fe; color: #0369a1; }
+  .tag-specific { background: #fef3c7; color: #b45309; }
+
+  .exams-label {
+    font-size: 0.73rem;
+    color: #475569;
+    font-weight: 500;
+  }
+
+  /* Modal for Exam Patterns & Cutoffs */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 980px;
+    width: 100%;
+    padding: 24px;
+    margin-top: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .ref-table th, .ref-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .ref-table th {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 1.3rem; }
+    .search-input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <div class="badge-row">
+          <span class="header-badge">B.E. ECE • 2027 BATCH</span>
+          <span class="header-badge">SOFTWARE + HARDWARE + CENTRAL & TN GOVT EXAMS</span>
+          <span class="header-badge">AUTO-SAVES LOCALLY</span>
+        </div>
+        <h1>Nelsi's Unified Master Preparation Checklist</h1>
+        <p class="subtitle">Separated into 4 clear tracks: Common Aptitude • Common Software • Common Hardware • Exam-Specific Syllabi</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="openRefModal()">📊 Exam Patterns & Cutoffs</button>
+        <button class="btn btn-light" onclick="exportProgress()">💾 Export Backup</button>
+        <button class="btn btn-light" onclick="document.getElementById('importFile').click()">📂 Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
+        <button class="btn btn-danger" onclick="resetProgress()">↺ Reset All</button>
+      </div>
+    </div>
+
+    <div class="overall-progress-card">
+      <div class="progress-header">
+        <span><strong>Total Master Checklist Progress</strong></span>
+        <span class="progress-stats" id="overallStats">0 / 0 Topics Completed (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallBar"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 4 Main Pillar Cards -->
+  <div class="pillar-grid" id="pillarGrid"></div>
+
+  <!-- Filter & Tab Controls -->
+  <div class="controls-bar">
+    <div class="tabs-row">
+      <span class="tab-group-label">Track View:</span>
+      <button class="tab-btn active" data-filter="ALL" onclick="setFilter('ALL')">All 4 Tracks</button>
+      <button class="tab-btn" data-filter="PILLAR:APTITUDE" onclick="setFilter('PILLAR:APTITUDE')">1. Common Aptitude (All)</button>
+      <button class="tab-btn" data-filter="PILLAR:SOFTWARE" onclick="setFilter('PILLAR:SOFTWARE')">2. Common Software (All)</button>
+      <button class="tab-btn" data-filter="PILLAR:HARDWARE" onclick="setFilter('PILLAR:HARDWARE')">3. Common Hardware (All)</button>
+      <button class="tab-btn" data-filter="PILLAR:EXAM_SPECIFIC" onclick="setFilter('PILLAR:EXAM_SPECIFIC')">4. All Exam-Specific</button>
+    </div>
+
+    <div class="tabs-row">
+      <span class="tab-group-label">Exam-Specific Filter:</span>
+      <button class="tab-btn" data-filter="SUB:TCS_SW" onclick="setFilter('SUB:TCS_SW')">TCS NQT / Digital & Prime</button>
+      <button class="tab-btn" data-filter="SUB:TATA_HW" onclick="setFilter('SUB:TATA_HW')">Tata Electronics / Fab / OSAT</button>
+      <button class="tab-btn" data-filter="SUB:ECE_GOVT" onclick="setFilter('SUB:ECE_GOVT')">GATE / ESE / ISRO / BARC / AE</button>
+      <button class="tab-btn" data-filter="SUB:SSC" onclick="setFilter('SUB:SSC')">SSC CGL / CHSL</button>
+      <button class="tab-btn" data-filter="SUB:BANK" onclick="setFilter('SUB:BANK')">Banking (IBPS / SBI)</button>
+      <button class="tab-btn" data-filter="SUB:RRB" onclick="setFilter('SUB:RRB')">Railways (NTPC / JE)</button>
+      <button class="tab-btn" data-filter="SUB:TNPSC" onclick="setFilter('SUB:TNPSC')">TNPSC & Tamil</button>
+      <button class="tab-btn" data-filter="SUB:UPSC" onclick="setFilter('SUB:UPSC')">UPSC / CDS / AFCAT</button>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search any topic (e.g. Arrays, MOSFET, OSAT, Thirukkural, Caselet DI, Smith Chart)..." oninput="renderChecklist()">
+      <div class="filter-selects">
+        <select id="statusFilter" class="select-filter" onchange="renderChecklist()">
+          <option value="ALL">Status: All Topics</option>
+          <option value="PENDING">Pending Only</option>
+          <option value="DONE">Completed Only</option>
+        </select>
+        <select id="priorityFilter" class="select-filter" onchange="renderChecklist()">
+          <option value="ALL">Priority: All</option>
+          <option value="High Priority">High Priority Only</option>
+          <option value="Common Core">Common Core Only</option>
+          <option value="Exam-Specific">Exam-Specific Only</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checklist Content -->
+  <div id="checklistContainer"></div>
+</div>
+
+<!-- Exam Reference Modal -->
+<div class="modal-backdrop" id="refModal" onclick="if(event.target===this) closeRefModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 style="font-size:1.12rem;">Master Exam Patterns, Cutoffs & 2027 Batch Eligibility</h2>
+      <button class="btn" style="background:#e2e8f0;" onclick="closeRefModal()">✕ Close</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Exam / Drive</th>
+            <th>Roles & Package / Level</th>
+            <th>Pattern & Negative Marking</th>
+            <th>Cutoff Benchmark</th>
+            <th>2027 Batch Eligibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TCS Free Drive & Paid NQT (IT)</strong></td>
+            <td>Ninja (~3.36–3.6 LPA), Digital (~7–7.5 LPA), Prime (~9–11.5 LPA)</td>
+            <td>190 mins: Part A Foundation (Num 25m, Verbal 25m, Reas 25m) + Part B Advanced (Adv Quant/Reas 25m + 2 Coding Tasks 90m). <strong>No Negative Marking.</strong></td>
+            <td>Part A clears Ninja; Part B high score + coding unlocks Digital/Prime</td>
+            <td>2027 Batch eligible via NextStep & TCS iON</td>
+          </tr>
+          <tr>
+            <td><strong>Tata Electronics / Core Hardware</strong></td>
+            <td>GET (Graduate Engineer Trainee — Fab, OSAT, PCBA, Quality)</td>
+            <td>Aptitude + Core Digital/Analog/EDC + Semiconductor/PCB basics + Project Technical Interview</td>
+            <td>Strong fundamentals + final-year project defense</td>
+            <td>2027 Batch Campus / Off-Campus Drives</td>
+          </tr>
+          <tr>
+            <td><strong>GATE (EC) → PSUs</strong><br>ONGC, IOCL, NTPC, BEL, BHEL</td>
+            <td>Executive Trainee / Engineer (12–18 LPA)</td>
+            <td>3-Hr CBT: 65 Qs (15m GA + 13m Maths + 72m ECE). MCQ (-1/3, -2/3), MSQ & NAT (0 neg).</td>
+            <td>750+ GATE Score / Top 500–1200 AIR</td>
+            <td>Final-year eligible; GATE 2027 in Feb 2027</td>
+          </tr>
+          <tr>
+            <td><strong>UPSC ESE (IES)</strong></td>
+            <td>Group-A Gazetted Officer (Level 10)</td>
+            <td>Prelims OMR (500m, -1/3) → Mains Descriptive (600m) → Interview (200m).</td>
+            <td>Prelims: ~215–240/500<br>Final: ~680–730/1300</td>
+            <td>Final-year eligible; Next cycle Sept–Oct 2027</td>
+          </tr>
+          <tr>
+            <td><strong>ISRO ICRB / BARC OCES</strong></td>
+            <td>Scientist/Engineer 'SC' / Scientific Officer 'C' (Level 10)</td>
+            <td>ISRO: 80 ECE (+1/-0.33) + 20 Apti → Interview.<br>BARC: 100 ECE MCQs (+3/-1) → Technical Interview.</td>
+            <td>~55–65% written + interview</td>
+            <td>BARC: Jan–Feb 2027.<br>ISRO: After final marksheet (min 65% / 6.84 CGPA)</td>
+          </tr>
+          <tr>
+            <td><strong>TNPSC CTS (AE ECE)</strong></td>
+            <td>Assistant Engineer (TANGEDCO, PWD, Police Telecom)</td>
+            <td>Paper-1 (Tamil Eligibility 150m + Apti/GS 150m) + Paper-2 (200 ECE MCQs, 300m). <strong>Zero Negative.</strong></td>
+            <td>~380–430 / 600</td>
+            <td>Requires completed B.E. ECE on notification 
