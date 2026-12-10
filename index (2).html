@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelsi's 90-Day Interactive Multi-Track Study Schedule</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3ee;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --apt-bg: #e0f2fe; --apt-fg: #0369a1; --apt-border: #bae6fd;
+    --sw-bg: #dcfce7;  --sw-fg: #15803d;  --sw-border: #bbf7d0;
+    --hw-bg: #fef3c7;  --hw-fg: #b45309;  --hw-border: #fde68a;
+    --gov-bg: #f3e8ff; --gov-fg: #6d28d9; --gov-border: #e9d5ff;
+    --sunday-bg: #f0f7ff;
+    --catchup-bg: #f0fdf4;
+    --done-bg: #f8fafc;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .top-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 20px 26px;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .header-title h1 {
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+    font-weight: 700;
+  }
+
+  .header-title p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 0.92rem;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-light {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .btn-light:hover { background: rgba(255, 255, 255, 0.26); }
+
+  .btn-white {
+    background: #fff;
+    color: #1e3a8a;
+  }
+  .btn-white:hover { background: #eff6ff; }
+
+  /* Dashboard Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: -18px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+  }
+
+  .stat-val {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .stat-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Controls Bar */
+  .controls-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tab-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tab-btn.active {
+    background: #1e3a8a;
+    color: #fff;
+    border-color: #1e3a8a;
+  }
+
+  .filter-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .input-ctrl {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: #fff;
+    color: var(--text);
+  }
+
+  /* Day Cards */
+  .days-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 44px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .day-card.day-complete {
+    border-color: #86efac;
+  }
+
+  .day-card.today-highlight {
+    border: 2px solid #2563eb;
+  }
+
+  .day-header {
+    padding: 11px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .day-card.sunday-card .day-header { background: var(--sunday-bg); }
+  .day-card.catchup-card .day-header { background: var(--catchup-bg); }
+  .day-card.day-complete .day-header { background: #ecfdf5; }
+
+  .day-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .day-badge {
+    background: #1e3a8a;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .day-date {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .tag-sunday { background: #dbeafe; color: #1d4ed8; }
+  .tag-catchup { background: #dcfce7; color: #15803d; }
+  .tag-today { background: #2563eb; color: #fff; }
+  .tag-done { background: #16a34a; color: #fff; }
+
+  .day-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .day-progress-txt {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .mark-all-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--primary);
+  }
+  .mark-all-btn:hover { background: var(--primary-light); }
+
+  /* 4 Blocks Grid */
+  .blocks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  @media (max-width: 980px) {
+    .blocks-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .blocks-grid { grid-template-columns: 1fr; }
+  }
+
+  .block-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #fff;
+    user-select: none;
+  }
+
+  .block-item:hover {
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+  }
+
+  .block-item.checked {
+    background: #f8fafc;
+    opacity: 0.78;
+  }
+
+  .block-item.checked .block-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .block-checkbox {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: #16a34a;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .block-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .track-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+  }
+
+  .track-apt { background: var(--apt-bg); color: var(--apt-fg); border: 1px solid var(--apt-border); }
+  .track-sw  { background: var(--sw-bg);  color: var(--sw-fg);  border: 1px solid var(--sw-border); }
+  .track-hw  { background: var(--hw-bg);  color: var(--hw-fg);  border: 1px solid var(--hw-border); }
+  .track-gov { background: var(--gov-bg); color: var(--gov-fg); border: 1px solid var(--gov-border); }
+
+  .block-title {
+    font-weight: 700;
+    font-size: 0.87rem;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  .block-desc {
+    font-size: 0.79rem;
+    color: #475569;
+    line-height: 1.38;
+  }
+
+  .day-note-bar {
+    padding: 8px 16px 12px;
+    border-top: 1px dashed #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .note-input {
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    color: var(--text);
+    background: #f8fafc;
+  }
+  .note-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: #fff;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="container">
+    <div class="header-row">
+      <div class="header-title">
+        <h1>90-Day Interactive Multi-Track Study Schedule</h1>
+        <p>Starts Tomorrow (Fri, Dec 11, 2026) &bull; Slow, Consistent Daily Progress &bull; Auto-Saves in Your Browser</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-white" onclick="jumpToNextUnfinished()">Jump to Current Day</button>
+        <button class="btn btn-light" onclick="exportProgress()">Backup Progress</button>
+        <button class="btn btn-light" onclick="document.getElementById('importFile').click()">Restore Backup</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Progress Dashboard -->
+  <section class="stats-grid" id="statsGrid"></section>
+
+  <!-- Filters & Navigation -->
+  <section class="controls-card">
+    <div class="tab-group" id="monthTabs">
+      <button class="tab-btn active" data-month="all" onclick="setMonth('all', this)">All 90 Days</button>
+      <button class="tab-btn" data-month="1" onclick="setMonth('1', this)">Month 1 (Days 1–30)</button>
+      <button class="tab-btn" data-month="2" onclick="setMonth('2', this)">Month 2 (Days 31–60)</button>
+      <button class="tab-btn" data-month="3" onclick="setMonth('3', this)">Month 3 (Days 61–90)</button>
+    </div>
+
+    <div class="filter-inputs">
+      <select class="input-ctrl" id="trackFilter" onchange="renderDays()">
+        <option value="all">All 4 Tracks</option>
+        <option value="apt">Block 1: Aptitude, Reasoning & Verbal</option>
+        <option value="sw">Block 2: Software (TCS / Zoho / CTS)</option>
+        <option value="hw">Block 3: Hardware & Core ECE</option>
+        <option value="gov">Block 4: Govt Exams & Project</option>
+      </select>
+
+      <select class="input-ctrl" id="statusFilter" onchange="renderDays()">
+        <option value="all">All Days</option>
+        <option value="pending">Pending Days</option>
+        <option value="completed">Completed Days</option>
+      </select>
+
+      <input type="text" class="input-ctrl" id="searchInput" placeholder="Search topic (e.g. VLSI, SQL, Polity)..." oninput="renderDays()">
+    </div>
+  </section>
+
+  <!-- Schedule Cards -->
+  <section class="days-list" id="daysContainer"></section>
+</main>
+
+<script>
+const SCHEDULE = [{"day": 1, "date": "Fri, Dec 11, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Number System Basics", "desc": "Natural, whole, integer, rational, prime numbers, odd/even & basic properties (Aptitude PDF 1A)."}, {"track": "sw", "title": "Git & GitHub Foundations", "desc": "Install Git, repository setup, clone, status, add, commit & push workflow (TCS Guide Sec 4)."}, {"track": "hw", "title": "Digital Logic: Number Systems & Gates", "desc": "Binary, Hex, BCD, 2's complement & universal gates NAND/NOR implementation (Hardware Mod 1.1)."}, {"track": "gov", "title": "Indian Polity: Constitution & Preamble", "desc": "Making of Constitution, Sources, Schedules, Preamble & Salient Features (Masterbook 1E / TNPSC Unit 5)."}]}, {"day": 2, "date": "Sat, Dec 12, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Divisibility, Factors & Unit Digit", "desc": "Divisibility rules (2–19), factors & multiples, remainders & unit digit tricks (Aptitude PDF 1A)."}, {"track": "sw", "title": "Java Basics: Syntax, Data Types & I/O", "desc": "Variables, primitives, Scanner input/output & basic operators for TCS NQT coding (TCS Guide Sec 3B)."}, {"track": "hw", "title": "Digital Logic: Boolean Algebra & K-Maps", "desc": "Boolean laws and K-Map simplification up to 4 variables (Hardware Mod 1.1)."}, {"track": "gov", "title": "Indian Polity: Fundamental Rights & Duties", "desc": "Citizenship, Fundamental Rights (Art 12–35), DPSP & Fundamental Duties (Masterbook 1E / TNPSC Unit 5)."}]}, {"day": 3, "date": "Sun, Dec 13, 2026", "month": 1, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Number System Mini-Quiz", "desc": "Solve 15 untimed practice questions on divisibility, factors & unit digits."}, {"track": "sw", "title": "Hands-On: Push Notes Repo to GitHub", "desc": "Create a clean GitHub repository and push your first practice folder."}, {"track": "hw", "title": "Light Revision: Logic Gate Truth Tables", "desc": "Draw universal gate conversions (NAND/NOR to AND, OR, NOT, XOR) on paper."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Review final-year ECE project milestones + skim Dec 2026 Week 1–2 current affairs."}]}, {"day": 4, "date": "Mon, Dec 14, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: HCF, LCM & Simplification", "desc": "Prime factorization, bell/traffic problems, BODMAS, fractions & surds/indices (Aptitude PDF 1A)."}, {"track": "sw", "title": "Java Basics: Conditionals & Loops", "desc": "if-else, switch, for/while loops & basic math programs: Prime, Fibonacci, Armstrong (TCS Guide Sec 3B)."}, {"track": "hw", "title": "Combinational Circuits: MUX, Adders & Encoders", "desc": "Half/Full Adders, Subtractors, Multiplexers (MUX-based logic), Demux, Encoders & Decoders (Hardware Mod 1.1)."}, {"track": "gov", "title": "Indian Polity: Union Executive & Parliament", "desc": "President, VP, PM, Council of Ministers, Lok Sabha & Rajya Sabha (Masterbook 1E / TNPSC Unit 5)."}]}, {"day": 5, "date": "Tue, Dec 15, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Percentages (Part 1)", "desc": "Fraction-to-percentage table (1/2 to 1/25), successive % change & basic word problems (Aptitude PDF 1B)."}, {"track": "sw", "title": "Java Arrays: 1D Traversal & Prefix Sums", "desc": "Array input with Scanner, min/max, reversal, rotation & prefix sums (TCS Guide Sec 3B)."}, {"track": "hw", "title": "Sequential Circuits: Latches & Flip-Flops", "desc": "Latch vs Flip-Flop, SR, JK, D, T truth/excitation tables & race-around condition (Hardware Mod 1.2)."}, {"track": "gov", "title": "Indian Polity: Judiciary & Local Govt", "desc": "Supreme Court, High Courts, Panchayat Raj, Municipalities & Constitutional Bodies (Masterbook 1E)."}]}, {"day": 6, "date": "Wed, Dec 16, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Percentages (Part 2)", "desc": "Income-expenditure-savings, population growth, election votes & Venn pass/fail sums (Masterbook 1A)."}, {"track": "sw", "title": "Java Arrays: Frequency, Duplicates & Subarrays", "desc": "Element frequency counting, missing/duplicate numbers & Kadane's algorithm basics (TCS Guide Sec 3B)."}, {"track": "hw", "title": "Sequential Circuits: Registers, Counters & Timing", "desc": "Shift registers (SISO/SIPO/PISO/PIPO), Ring/Johnson/Ripple/Sync counters, Setup & Hold time (Hardware Mod 1.2)."}, {"track": "gov", "title": "General Science (Physics): Mechanics & Motion", "desc": "SI Units, Newton's Laws, Work, Power, Energy, Gravitation & Archimedes' Principle (RRB/TNPSC Unit 1)."}]}, {"day": 7, "date": "Thu, Dec 17, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Ratio, Proportion & Partnership", "desc": "Mean/third/fourth proportional, coin & income ratios, ages & partnership basics (Aptitude PDF 1B)."}, {"track": "sw", "title": "Java 2D Matrices: Traversal & Operations", "desc": "Matrix transpose, diagonal sum & spiral traversal basics (TCS Guide Sec 3B)."}, {"track": "hw", "title": "Basic Network Theory: KCL, KVL & Dividers", "desc": "Ohm's law, KCL/KVL, Voltage/Current dividers, resistor color codes & pull-up/pull-down resistors (Hardware Mod 1.5)."}, {"track": "gov", "title": "General Science (Physics): Light, Sound & Electricity", "desc": "Mirrors, lenses, human eye, sound waves, Ohm's law, series/parallel circuits & magnetism (Masterbook 3C)."}]}, {"day": 8, "date": "Fri, Dec 18, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Averages & Mixture/Alligation", "desc": "Weighted average, replacement sums & alligation rule in milk-water/price mixtures (Aptitude PDF 1B)."}, {"track": "sw", "title": "Java Strings: Palindrome, Anagram & Frequency", "desc": "String vs StringBuilder, palindrome checks, anagrams, pangrams & character counts (TCS Guide Sec 3B & 4)."}, {"track": "hw", "title": "Network Theorems & Passive Components", "desc": "Capacitors & inductors in AC/DC, Thevenin's, Norton's & Superposition theorems (Hardware Mod 1.5 / ECE Govt 1)."}, {"track": "gov", "title": "General Science (Chemistry): Matter, Acids & Metals", "desc": "Atomic structure, periodic table, acids/bases/salts (pH), metals, alloys & carbon compounds (Masterbook 3C)."}]}, {"day": 9, "date": "Sat, Dec 19, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Profit, Loss & Discount", "desc": "CP, SP, MP, successive discounts, Buy X Get Y free & dishonest dealer sums (Aptitude PDF 1B)."}, {"track": "sw", "title": "DSA Foundations: Complexity & Big-O Notation", "desc": "Time & space complexity, Big-O, Big-Ω, Big-Θ notations & analyzing simple loops."}, {"track": "hw", "title": "Electronic Devices (EDC): Semiconductors & Diodes", "desc": "Intrinsic/extrinsic (P/N), PN junction depletion region, Zener vs Avalanche breakdown & voltage regulation (Hardware Mod 1.3)."}, {"track": "gov", "title": "General Science (Biology): Human Body & Diseases", "desc": "Cell, tissues, human body systems, nutrition, vitamins, bacterial/viral diseases & ecology (Masterbook 3C)."}]}, {"day": 10, "date": "Sun, Dec 20, 2026", "month": 1, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Arithmetic Mixed Practice", "desc": "Solve 15 mixed questions covering Percentages, Ratios, Averages & Profit-Loss."}, {"track": "sw", "title": "Hands-On: 3 Java String & Array Console Programs", "desc": "Write and test Palindrome, Frequency Count & Matrix Diagonal Sum in VS Code."}, {"track": "hw", "title": "Light Revision: Network Theorems & Diode Circuits", "desc": "Review voltage divider & Zener regulator quick formulas."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Verify hardware/simulation components for final-year project + weekly CA notes."}]}, {"day": 11, "date": "Mon, Dec 21, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Simple & Compound Interest", "desc": "SI/CI formulas, tree/ratio method, 2-yr & 3-yr CI-SI difference & half-yearly compounding (Aptitude PDF 1B)."}, {"track": "sw", "title": "Java OOPs: Classes, Objects & Constructors", "desc": "Class blueprint, object creation, default/parameterized constructors & 'this' keyword (TCS Guide Sec 4)."}, {"track": "hw", "title": "EDC: Rectifiers, Clippers & Clampers", "desc": "Half-wave, Full-wave, Bridge rectifiers, filters, clippers & clampers (Hardware Mod 1.3)."}, {"track": "gov", "title": "English Grammar: Parts of Speech & Articles", "desc": "Nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions & articles (Aptitude PDF 3)."}]}, {"day": 12, "date": "Tue, Dec 22, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Time & Work + Pipes & Cisterns", "desc": "LCM efficiency method, MDH formula, alternate days, leaving mid-work & inlet/outlet pipes (Aptitude PDF 1C)."}, {"track": "sw", "title": "Java OOPs: Inheritance & Polymorphism", "desc": "Single/multilevel inheritance, 'super', method overloading (compile-time) & overriding (runtime) (TCS Guide Sec 4)."}, {"track": "hw", "title": "EDC: BJT & MOSFET Fundamentals", "desc": "NPN/PNP, CE/CB/CC modes, Active/Saturation/Cutoff regions, MOSFET & why CMOS beats BJT (Hardware Mod 1.3)."}, {"track": "gov", "title": "English Grammar: Subject-Verb Agreement & Tenses", "desc": "Syntax rules, tenses, conditional sentences, modals & question tags (Aptitude PDF 3 / Masterbook 1D)."}]}, {"day": 13, "date": "Wed, Dec 23, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Time, Speed & Distance", "desc": "Unit conversion (km/hr to m/s), average speed, relative speed & early/late arrival problems (Aptitude PDF 1C)."}, {"track": "sw", "title": "Java OOPs: Encapsulation, Abstraction & Keywords", "desc": "Access modifiers, getters/setters, abstract classes, interfaces, static & final keywords (TCS Guide Sec 4)."}, {"track": "hw", "title": "Analog Circuits: Op-Amp Basics & Virtual Ground", "desc": "Ideal Op-Amp traits, virtual ground concept, Inverting, Non-Inverting & Voltage Follower (Hardware Mod 1.4)."}, {"track": "gov", "title": "English Transformation: Voice & Narration", "desc": "Active & Passive Voice and Direct & Indirect Speech rules for SSC & CDS (Masterbook 1D)."}]}, {"day": 14, "date": "Thu, Dec 24, 2026", "month": 1, "type": "catchup", "blocks": [{"track": "apt", "title": "Gentle Catch-Up Day: Re-solve Tricky Sums", "desc": "Revisit any 10 questions from Percentages, SI/CI, or Time & Work without time pressure."}, {"track": "sw", "title": "Gentle Catch-Up Day: OOPs Mini-Program", "desc": "Write a small BankAccount or Student Java class demonstrating inheritance & encapsulation."}, {"track": "hw", "title": "Analog Circuits: Op-Amp Apps, 555 Timer & ADC/DAC", "desc": "Adder, Subtractor, Integrator, Differentiator, Comparator, 555 Timer & ADC resolution/sampling (Hardware Mod 1.4)."}, {"track": "gov", "title": "English Vocabulary & Sentence Skills", "desc": "Synonyms, antonyms, one-word substitution, idioms/phrases & error spotting (Aptitude PDF 3)."}]}, {"day": 15, "date": "Fri, Dec 25, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Problems on Trains & Boats/Streams", "desc": "Crossing pole/platform/moving train, upstream & downstream speed formulas (Aptitude PDF 1C)."}, {"track": "sw", "title": "Java Essentials: Exception Handling", "desc": "try, catch, finally, throw, throws & checked vs unchecked exceptions (TCS Guide Sec 4)."}, {"track": "hw", "title": "Microcontrollers vs Microprocessors", "desc": "8085/8086 vs 8051/ARM/ESP32, ALU, Registers, RAM vs ROM/Flash, Timers, Interrupts & Watchdog (Hardware Mod 3.10)."}, {"track": "gov", "title": "English Reading: Comprehension, Cloze & Para Jumbles", "desc": "Passage main idea/inference, tone, cloze test blanks & PQRS sentence rearrangement (Aptitude PDF 3)."}]}, {"day": 16, "date": "Sat, Dec 26, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Linear & Quadratic Equations", "desc": "Algebraic identities, 2-variable linear equations & quadratic roots comparison tricks (Aptitude PDF 1D)."}, {"track": "sw", "title": "Java Collections: ArrayList, HashMap & HashSet", "desc": "Using ArrayList for dynamic arrays and HashMap/HashSet for O(1) frequency/pair lookups (TCS Guide Sec 3B & 4)."}, {"track": "hw", "title": "Communication Protocols: UART, SPI, I2C & PWM", "desc": "Pin counts, synchronous vs asynchronous, baud rate, addressing, ACK & speed differences (Hardware Mod 3.10)."}, {"track": "gov", "title": "Indian History: Ancient India", "desc": "Indus Valley Civilization, Vedic Age, Buddhism, Jainism, Mauryan & Gupta Empires (Masterbook 1E / TNPSC Unit 4)."}]}, {"day": 17, "date": "Sun, Dec 27, 2026", "month": 1, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Time-Speed-Distance & Equations Quiz", "desc": "Solve 15 questions on Trains, Boats & Quadratic root comparison."}, {"track": "sw", "title": "Hands-On: HashMap Pair-Sum & Frequency Task", "desc": "Solve 2 basic HashMap problems in Java using Scanner."}, {"track": "hw", "title": "Light Revision: UART vs SPI vs I2C Comparison Table", "desc": "Summarize wires, full-duplex/half-duplex & use cases in your notebook."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Connect microcontroller protocol concepts to your project + weekly CA."}]}, {"day": 18, "date": "Mon, Dec 28, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Permutations & Combinations (Part 1)", "desc": "Factorial, fundamental counting principle, nPr vs nCr & basic word arrangements (Aptitude PDF 1E)."}, {"track": "sw", "title": "DSA Core: Linear Search & Binary Search", "desc": "Iterative & recursive binary search on sorted arrays (TCS Guide Sec 3B)."}, {"track": "hw", "title": "VLSI Basics: Moore's Law, Nodes & CMOS Inverter", "desc": "28nm/14nm/7nm nodes, CMOS Inverter VTC, noise margin & static vs dynamic power P = C·V²·f (Hardware Mod 3.11)."}, {"track": "gov", "title": "Indian History: Medieval & South Indian Kingdoms", "desc": "Delhi Sultanate, Mughal Empire, Vijayanagar, Marathas & Chola/Pallava heritage (Masterbook 1E / TNPSC Unit 4)."}]}, {"day": 19, "date": "Tue, Dec 29, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Permutations & Combinations (Part 2)", "desc": "Committee selection problems & circular permutations for TCS Advanced Quant (TCS Guide Sec 3A)."}, {"track": "sw", "title": "DSA Core: Bubble, Selection & Insertion Sort", "desc": "Step-by-step trace of basic sorting algorithms & Java Arrays.sort() usage."}, {"track": "hw", "title": "VLSI Basics: ASIC vs FPGA & Verilog HDL Intro", "desc": "ASIC vs FPGA tradeoffs and basic Verilog combinational vs sequential blocks (Hardware Mod 3.11)."}, {"track": "gov", "title": "Indian National Movement (1857–1919)", "desc": "Advent of Europeans, Revolt of 1857, Socio-religious reforms, INC & Early Moderates/Extremists (TNPSC Unit 7)."}]}, {"day": 20, "date": "Wed, Dec 30, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Probability (Coins, Dice, Cards & Balls)", "desc": "Basic probability, conditional probability & Bayes' theorem fundamentals (TCS Guide Sec 3A)."}, {"track": "sw", "title": "DSA Core: Two-Pointer & Sliding Window Basics", "desc": "Two-pointer pair/palindrome checks & fixed-size sliding window subarray sums (TCS Guide Sec 3B)."}, {"track": "hw", "title": "Semiconductor Fab (FEOL): Ingot to Lithography", "desc": "Silicon ingot growth, wafer slicing/polishing, FEOL vs BEOL, Oxidation & Photolithography (Hardware Mod 2.6)."}, {"track": "gov", "title": "Indian National Movement (1919–1947)", "desc": "Gandhian era, Non-Cooperation, Civil Disobedience, Quit India, INA & Freedom Leaders (TNPSC Unit 7)."}]}, {"day": 21, "date": "Thu, Dec 31, 2026", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Progressions (AP & GP), Clocks & Calendars", "desc": "nth term & sum of AP/GP, clock hand angle formula & calendar odd days (Aptitude PDF 1E / TCS Guide 3A)."}, {"track": "sw", "title": "DSA Core: Recursion, Stack & Queue Basics", "desc": "Basic recursion trace, balanced parentheses with Stack & Queue FIFO concept (TCS Guide Sec 3B)."}, {"track": "hw", "title": "Semiconductor Fab (BEOL): Etching, Doping & CMP", "desc": "Wet vs Dry/Plasma etching, Ion Implantation, CVD/PVD deposition & CMP planarization (Hardware Mod 2.6)."}, {"track": "gov", "title": "Geography of India: Physiography & Drainage", "desc": "Himalayas, Plains, Peninsular Plateau, Coastal Plains, Indus/Ganga/Brahmaputra & Peninsular rivers (TNPSC Unit 3)."}]}, {"day": 22, "date": "Fri, Jan 01, 2027", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Mensuration 2D (Triangles, Circles, Polygons)", "desc": "Area & perimeter of triangles, rectangles, squares, rhombus, trapezium & circles (Aptitude PDF 1 / TCS Guide 2A)."}, {"track": "sw", "title": "SQL Basics: DDL, DML & SELECT Queries", "desc": "RDBMS concepts, Primary vs Foreign key, CREATE, INSERT, UPDATE, DELETE & SELECT (TCS Guide Sec 4)."}, {"track": "hw", "title": "OSAT & IC Packaging: Assembly Flow", "desc": "Wafer backgrinding, dicing, die attach, Wire Bonding vs Flip-Chip, molding & lead trim (Hardware Mod 2.7)."}, {"track": "gov", "title": "Geography: Monsoon, Soils, Minerals & Parks", "desc": "Indian monsoon, soil types, agriculture, mineral resources, national parks & solar system (Masterbook 1E)."}]}, {"day": 23, "date": "Sat, Jan 02, 2027", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Mensuration 3D & Coordinate Geometry", "desc": "Surface area & volume of Cube, Cuboid, Cylinder, Cone, Sphere & Hemisphere (TCS Guide Sec 2A)."}, {"track": "sw", "title": "SQL Filtering & Aggregations", "desc": "WHERE, IN, BETWEEN, LIKE, ORDER BY, COUNT, SUM, AVG, MIN, MAX, GROUP BY & HAVING (TCS Guide Sec 4)."}, {"track": "hw", "title": "OSAT & IC Packaging: Package Types & ATE Testing", "desc": "DIP, SOP, QFP, BGA, SoC, SiP packages + Wafer Probe, Burn-in & ATE testing (Hardware Mod 2.7)."}, {"track": "gov", "title": "Indian Economy: GDP, RBI & Fiscal Policy", "desc": "National income (GDP/GNP), NITI Aayog, RBI Monetary Policy (Repo/CRR/SLR), Inflation & GST (Masterbook 1E)."}]}, {"day": 24, "date": "Sun, Jan 03, 2027", "month": 1, "type": "sunday", "blocks": [{"track": "apt", "title": "Month 1 Milestone: Mixed Quant Practice", "desc": "Solve 20 mixed questions across P&C, Probability, Mensuration & Arithmetic."}, {"track": "sw", "title": "SQL Hands-On: Write 8 Filtering & Group Queries", "desc": "Practice GROUP BY, HAVING & 2nd highest salary query on paper/SQL editor."}, {"track": "hw", "title": "Light Revision: Wafer-to-Package Flow Diagram", "desc": "Sketch the complete Fab (FEOL/BEOL) to OSAT packaging flow for Tata Electronics prep."}, {"track": "gov", "title": "ECE Final Project & Dec 2026 Monthly CA Recap", "desc": "Review Dec 2026 full month current affairs + final-year project progress check."}]}, {"day": 25, "date": "Mon, Jan 04, 2027", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant: Statistics (Mean, Median, Mode, SD)", "desc": "Mean, median, mode, range, variance & standard deviation for TCS NQT & RRB (TCS Guide Sec 2A)."}, {"track": "sw", "title": "SQL Joins & Normalization", "desc": "INNER, LEFT, RIGHT Joins, Subqueries, ACID properties & 1NF/2NF/3NF normalization (TCS Guide Sec 4)."}, {"track": "hw", "title": "PCB Design & PCBA: Layers, Vias & SMT Line", "desc": "FR-4 substrate, multi-layer PCBs, Through-hole/Blind/Buried vias, SMT vs THT & Reflow/AOI flow (Hardware Mod 2.8)."}, {"track": "gov", "title": "TNPSC Unit 8: Tamil Society & Thirukkural", "desc": "Archaeological sites (Keezhadi, Adichanallur), Sangam literature & Thirukkural governance values (Masterbook p.6)."}]}, {"day": 26, "date": "Tue, Jan 05, 2027", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Data Interpretation: Tables & Bar Graphs", "desc": "Percentage-based and ratio-based Table DI & Bar Chart calculations (Aptitude PDF 4)."}, {"track": "sw", "title": "Web Basics: HTML5 & CSS3 Refresher", "desc": "Semantic HTML forms, inputs, CSS box model & Flexbox layout (TCS Guide Sec 4)."}, {"track": "hw", "title": "Cleanroom, ESD & Manufacturing Quality", "desc": "ISO Class 1–8 cleanrooms, ESD wrist straps/mats, Wafer Yield, FPY, 5-Why & Fishbone RCA (Hardware Mod 2.9)."}, {"track": "gov", "title": "TNPSC Unit 8 & 9: Freedom Struggle & Reformers", "desc": "TN freedom fighters (Puli Thevar, Kattabomman, Velu Nachiyar), Justice Party, Periyar, Anna & TN HDI/Schemes (Masterbook p.6)."}]}, {"day": 27, "date": "Wed, Jan 06, 2027", "month": 1, "type": "catchup", "blocks": [{"track": "apt", "title": "Gentle Catch-Up Day: Statistics & Table DI", "desc": "Practice 2 Table DI sets and 5 Standard Deviation/Variance problems slowly."}, {"track": "sw", "title": "Gentle Catch-Up Day: SQL Joins & HTML Form", "desc": "Build a clean HTML registration form and review SQL Join diagrams."}, {"track": "hw", "title": "Lab Instruments: Multimeter, CRO/DSO & Logic Analyzer", "desc": "Continuity/short check, DSO trigger/Vpp/frequency measurement & Logic Analyzer UART/I2C decode (Hardware Mod 3.12)."}, {"track": "gov", "title": "TNPSC General Tamil (Part A): Grammar & Literature", "desc": "Ilakkanam basics (பிரித்தெழுதுதல், எதிர்ச்சொல், பிழை திருத்தம்) & Tamil scholars overview (Masterbook p.7)."}]}, {"day": 28, "date": "Thu, Jan 07, 2027", "month": 1, "type": "weekday", "blocks": [{"track": "apt", "title": "Data Interpretation: Pie Charts & Line Graphs", "desc": "Degree-to-percentage Pie Chart conversions, Line Graphs & Caselet DI basics (Aptitude PDF 4)."}, {"track": "sw", "title": "JavaScript DOM & Fetch API Basics", "desc": "DOM selection, event listeners & sending asynchronous Fetch requests (TCS Guide Sec 4)."}, {"track": "hw", "title": "Signals & Communication Basics", "desc": "Analog vs Digital signals, Nyquist Sampling Theorem & AM, FM, ASK, FSK, PSK modulation (Hardware Mod 3.12)."}, {"track": "gov", "title": "Computer Awareness (SSC/Banking/RRB)", "desc": "CPU/ALU/Memory, OS shortcuts, MS Office (Word/Excel/PPT), OSI/TCP-IP protocols & Cyber Security (Masterbook 1E)."}]}, {"day": 29, "date": "Fri, Jan 08, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Series, Odd One Out & Analogy", "desc": "Number series, alphabet series, alphanumeric series, analogy & classification (Aptitude PDF 2A)."}, {"track": "sw", "title": "REST APIs, JSON & OAuth Fundamentals", "desc": "HTTP methods (GET, POST, PUT, DELETE), status codes, JSON payload structure & OAuth flow (TCS Guide Sec 4)."}, {"track": "hw", "title": "ECE Govt Core 1: Network Theory Deep Dive", "desc": "Node/mesh analysis, Maximum Power Transfer, RL/RC transients, resonance & two-port parameters (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Banking Awareness: RBI & Banking Structure", "desc": "History of banks, PSBs/RRBs/SFBs, RBI subsidiaries, Basel norms, NPA, PSL & UPI/NEFT/RTGS (Masterbook 2D)."}]}, {"day": 30, "date": "Sat, Jan 09, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Coding-Decoding (All Types)", "desc": "Letter shifting, opposite letters, number/symbol coding, substitution & mixed coding (Aptitude PDF 2B)."}, {"track": "sw", "title": "Hands-On: Test REST APIs in Postman", "desc": "Use Postman to inspect GET/POST headers, JSON responses and query parameters."}, {"track": "hw", "title": "ECE Govt Core 2: Electronic Devices (EDC) Deep Dive", "desc": "Energy bands, drift/diffusion current, BJT Ebers-Moll, JFET/MOSFET pinch-off & optoelectronics (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Static GK: Awards, Books, Dances & Organizations", "desc": "Classical/folk dances, festivals, awards, sports, UN/world organizations & Indian dams/plants (Masterbook 1E)."}]}, {"day": 31, "date": "Sun, Jan 10, 2027", "month": 2, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Series & Coding-Decoding Quiz", "desc": "Solve 15 untimed reasoning questions on missing/wrong series and coding."}, {"track": "sw", "title": "Code Review: REST API + JSON + OAuth Notes", "desc": "Summarize how your Zoho Internship used REST APIs, JSON & OAuth for interview talking points."}, {"track": "hw", "title": "Light Revision: Hardware Guide Modules 1–3 Check", "desc": "Review all 12 topics in your Hardware & Core ECE Guide PDF."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Test project module/simulation + Jan 2027 Week 1–2 current affairs."}]}, {"day": 32, "date": "Mon, Jan 11, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Blood Relations & Direction Sense", "desc": "Family tree, pointing/coded blood relations, direction turns & Pythagoras shadow problems (Aptitude PDF 2C)."}, {"track": "sw", "title": "JDBC Basics: Connecting Java to Database", "desc": "JDBC architecture, drivers, Connection, Statement vs PreparedStatement & ResultSet."}, {"track": "hw", "title": "ECE Govt Core 3: Analog Circuits Deep Dive", "desc": "BJT/MOSFET biasing & thermal stability, small-signal models, feedback topologies & oscillators (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "SSC Exclusive: Geometry Basics (Lines & Triangles)", "desc": "Parallel lines, triangle congruency/similarity & triangle centers (Incenter, Centroid, Orthocenter) (Masterbook 1B)."}]}, {"day": 33, "date": "Tue, Jan 12, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Linear & Circular Seating Arrangement", "desc": "Single/parallel row seating & circular inward/outward arrangements (Aptitude PDF 2D)."}, {"track": "sw", "title": "End-to-End Integration: Frontend -> API -> JDBC -> DB", "desc": "Trace and build a small CRUD flow connecting HTML/JS to Java backend and SQL database."}, {"track": "hw", "title": "ECE Govt Core 4: Digital & Microprocessors", "desc": "TTL vs CMOS logic families, FSM design, semiconductor memories & 8085/8086/8051 architecture (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "SSC Exclusive: Circles & Trigonometry Basics", "desc": "Circle chords/tangents, standard trig angles (0°–90°), basic identities & heights-distances (Masterbook 1B)."}]}, {"day": 34, "date": "Wed, Jan 13, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Floor, Box & Scheduling Puzzles", "desc": "Floor-based arrangements, box stacking, ranking/ordering & day/month scheduling puzzles (Aptitude PDF 2D & 2E)."}, {"track": "sw", "title": "Testing & Debugging Fundamentals", "desc": "Reading Java stack traces, VS Code breakpoints/watch variables, boundary edge cases & unit testing basics."}, {"track": "hw", "title": "ECE Govt Core 5: Signals & Systems", "desc": "Continuous/discrete LTI systems, convolution, Fourier Series, CTFT/DTFT, Laplace & Z-Transform (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Defence & Officer Exams: AFCAT & CDS Overview", "desc": "Military aptitude spatial reasoning, defence ranks/exercises & UPSC/CDS GK pattern (Masterbook 5B & 5C)."}]}, {"day": 35, "date": "Thu, Jan 14, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Syllogism & Venn Diagrams", "desc": "All, Some, No, 'Only a few' cases, Either-Or rules & logical/data Venn diagrams (Aptitude PDF 2F & 2G)."}, {"track": "sw", "title": "DSA Core: Hashing & Prefix-Sum Patterns", "desc": "Longest consecutive sequence, subarray with given sum & O(n) HashMap problems (TCS Guide Sec 3B)."}, {"track": "hw", "title": "ECE Govt Core 6: Control Systems", "desc": "Block diagram reduction, Mason's gain formula, 1st/2nd order time response, Routh-Hurwitz & Bode plot (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Environment, Ecology & Science/Tech GK", "desc": "Biodiversity, IUCN/Ramsar sites, national parks, climate change, ISRO & DRDO missions (Masterbook 5A)."}]}, {"day": 36, "date": "Fri, Jan 15, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Statements, Arguments & Data Sufficiency", "desc": "Statement & conclusion/assumption/course of action, cause & effect & 2-statement Data Sufficiency (Aptitude PDF 2F & 2G)."}, {"track": "sw", "title": "DSA Core: Binary Search on Answer & Custom Sort", "desc": "Binary search variations, merge intervals & comparator sorting (TCS Guide Sec 3B)."}, {"track": "hw", "title": "ECE Govt Core 7: Communication Systems", "desc": "AM/FM bandwidth & power, Superheterodyne receiver, PCM/Delta modulation, BPSK/QPSK & Shannon-Hartley theorem (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Govt Sectional Practice 1: General Studies (30 Qs)", "desc": "Mixed 30-question untimed set across Polity, History & Geography."}]}, {"day": 37, "date": "Sat, Jan 16, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning: Non-Verbal, Visual & Input-Output", "desc": "Paper folding/cutting, cube & dice folding, mirror/water images, embedded figures & input-output (TCS Guide 2B / Masterbook 2B)."}, {"track": "sw", "title": "DSA Core: Greedy & Dynamic Programming Intro", "desc": "Activity selection, Coin Change & 0/1 Knapsack / LCS beginner walkthrough (TCS Guide Sec 3B)."}, {"track": "hw", "title": "ECE Govt Core 8: Electromagnetics (EMFT)", "desc": "Maxwell's equations, plane waves, transmission lines, VSWR, Smith chart, waveguides & optical fibers (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Govt Sectional Practice 2: General Science (30 Qs)", "desc": "Mixed 30-question set from NCERT Class 6–10 Physics, Chemistry & Biology."}]}, {"day": 38, "date": "Sun, Jan 17, 2027", "month": 2, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Syllogisms, Seating & Non-Verbal Quiz", "desc": "Solve 15 mixed reasoning questions to lock in concepts."}, {"track": "sw", "title": "Hands-On: Solve 2 TCS Coding Question-1 Problems", "desc": "Practice reading inputs cleanly with Scanner and printing exact output format."}, {"track": "hw", "title": "Light Revision: Control & Communication Formulas", "desc": "Review Routh-Hurwitz stability & AM/FM modulation index formulas."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Document project architecture/block diagram + Jan 2027 Week 3 CA."}]}, {"day": 39, "date": "Mon, Jan 18, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "TCS NQT Part A: Numerical Ability Drill", "desc": "25-question mixed arithmetic, number system & DI practice (TCS Guide Sec 2A)."}, {"track": "sw", "title": "TCS NQT Coding: Arrays & Prefix Sum Practice", "desc": "Solve 2 array problems (subarray sum & array rotation) in Java (TCS Guide Sec 3B)."}, {"track": "hw", "title": "ECE Govt Core 9: Measurements & Instrumentation", "desc": "Error analysis, PMMC/MI meters, AC/DC bridges (Wheatstone, Maxwell, Wien), CRO Lissajous & transducers (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Govt Sectional Practice 3: English & Verbal (30 Qs)", "desc": "RC passage, cloze test, error spotting & para jumbles."}]}, {"day": 40, "date": "Tue, Jan 19, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "TCS NQT Part A: Reasoning Ability Drill", "desc": "20-question mixed series, seating, syllogisms & visual reasoning set (TCS Guide Sec 2B)."}, {"track": "sw", "title": "TCS NQT Coding: Strings & Matrix Practice", "desc": "Solve 2 string/matrix problems (anagram/compression & spiral matrix) in Java (TCS Guide Sec 3B)."}, {"track": "hw", "title": "ECE Govt Core 10: Engg Maths & Computer Networks", "desc": "Matrices/eigenvalues, calculus, probability + OSI/TCP-IP layers, IPv4 subnetting & routing (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "TNPSC Focus: Unit 8 & Unit 9 Deep Revision", "desc": "Revise Thirukkural chapters, Tamil freedom movement & TN welfare schemes (Masterbook p.6)."}]}, {"day": 41, "date": "Wed, Jan 20, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "TCS NQT Part A: Verbal Ability Drill", "desc": "25-question RC, grammar, cloze test & sentence arrangement practice (TCS Guide Sec 2C)."}, {"track": "sw", "title": "TCS NQT Part B: Advanced Quant & Reasoning", "desc": "15-question P&C, Probability, AP/GP, Set Theory & Caselet DI drill (TCS Guide Sec 3A)."}, {"track": "hw", "title": "Tata Electronics Focus: Semiconductor Fab & OSAT", "desc": "Review FEOL/BEOL steps, Dholera fab vs Jagiroad/Hosur OSAT & BGA/SiP packaging (Hardware Mod 2.6–2.7)."}, {"track": "gov", "title": "TNPSC Focus: General Tamil (Part A) Practice", "desc": "Solve 30 General Tamil grammar & literature MCQs (Masterbook p.7)."}]}, {"day": 42, "date": "Thu, Jan 21, 2027", "month": 2, "type": "catchup", "blocks": [{"track": "apt", "title": "Gentle Catch-Up Day: Weakest Quant/Reasoning Topic", "desc": "Pick your 2 slowest topics so far and solve 8–10 examples calmly."}, {"track": "sw", "title": "Gentle Catch-Up Day: Re-code 2 Familiar Java Tasks", "desc": "Re-write 2 previous Java solutions from scratch without looking at notes."}, {"track": "hw", "title": "Tata Electronics Focus: PCBA, SMT & Cleanroom/ESD", "desc": "Review Solder Paste -> Pick & Place -> Reflow -> AOI, ESD protocols & 5-Why RCA (Hardware Mod 2.8–2.9)."}, {"track": "gov", "title": "SSC Focus: Algebra, Geometry & Mensuration Drill", "desc": "Practice 20 SSC Tier-1/Tier-2 style advance math questions (Masterbook 1B)."}]}, {"day": 43, "date": "Fri, Jan 22, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Zoho Aptitude: Logical & Analytical Puzzles", "desc": "Number/grid matrix puzzles, pattern observation & logical deduction without calculators."}, {"track": "sw", "title": "Zoho Coding Round 2: Loops & Number Patterns", "desc": "Practice printing star/number patterns and basic math logic in Java cleanly."}, {"track": "hw", "title": "Hardware Interview Prep: Digital & Sequential Q&A", "desc": "Practice answering: NAND/NOR universal design, JK race-around & setup/hold violations (Hardware Mod 1.1–1.2)."}, {"track": "gov", "title": "Banking Focus: Speed Maths & Data Interpretation", "desc": "10 Simplification/Quadratic Qs + 2 DI sets (Pie/Bar/Caselet) (Masterbook 2A)."}]}, {"day": 44, "date": "Sat, Jan 23, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Zoho Aptitude: Flowcharts & Pseudocode Tracing", "desc": "Trace step-by-step loops, conditionals & recursion output on paper."}, {"track": "sw", "title": "Zoho Coding Round 2: Strings & Arrays (No Shortcuts)", "desc": "Solve string reversal, frequency & array sorting/duplicate removal using pure loops."}, {"track": "hw", "title": "Hardware Interview Prep: EDC, Op-Amp & Network Q&A", "desc": "Practice answering: Zener regulator, CMOS vs BJT, Op-Amp virtual ground & pull-up resistors (Hardware Mod 1.3–1.5)."}, {"track": "gov", "title": "Banking Focus: Multi-Variable Puzzles & Syllogisms", "desc": "Solve 2 Floor/Box puzzles + 5 'Only a few' Syllogism & Coded Inequality Qs (Masterbook 2B)."}]}, {"day": 45, "date": "Sun, Jan 24, 2027", "month": 2, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Zoho-Style Puzzles (Relaxed)", "desc": "Solve 5 brain-teaser/series puzzles at a comfortable pace."}, {"track": "sw", "title": "Zoho Round 3 Prep: Mini Console App (OOPs)", "desc": "Build a clean menu-driven console app (e.g., Library or Taxi booking logic) using Java classes."}, {"track": "hw", "title": "Light Revision: Lab Debugging Scenarios", "desc": "Review how to check short circuits with DMM and measure clock frequency with DSO (Hardware Mod 3.12)."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Prepare faculty review presentation slides + Jan 2027 Week 4 CA."}]}, {"day": 46, "date": "Mon, Jan 25, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Cognizant Prep: Quantitative & Logical Practice", "desc": "25-question mixed arithmetic, DI & logical reasoning set for Cognizant GenC."}, {"track": "sw", "title": "Cognizant Focus: SQL Queries & Code Debugging", "desc": "Practice SQL Joins/GROUP BY queries and spotting syntax/logical bugs in Java snippets."}, {"track": "hw", "title": "Hardware Interview Prep: Fab, OSAT & PCBA Q&A", "desc": "Practice explaining photolithography, wire bonding vs flip-chip & SMT reflow line (Hardware Mod 2.6–2.8)."}, {"track": "gov", "title": "Railways Focus: RRB NTPC & JE Non-Tech Drill", "desc": "30-question mixed set: Class 10 NCERT Science, Arithmetic & Reasoning (Masterbook 3A–3C)."}]}, {"day": 47, "date": "Tue, Jan 26, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Cognizant Prep: Verbal & Automata Fix Logic", "desc": "Reading comprehension, grammar + tracing edge cases in broken functions."}, {"track": "sw", "title": "Cognizant Focus: Java OOPs, Web & Cloud Basics", "desc": "Review OOPs pillars, REST APIs, JSON & basic cloud computing concepts (IaaS/PaaS/SaaS)."}, {"track": "hw", "title": "Hardware Interview Prep: Embedded, VLSI & Lab Q&A", "desc": "Practice explaining UART/SPI/I2C differences, CMOS power formula & Logic Analyzer usage (Hardware Mod 3)."}, {"track": "gov", "title": "Railways Focus: RRB JE CBT-2 ECE Technical Drill", "desc": "30 ECE MCQs covering Electronic Components, Linear ICs, Digital & Measurements (Masterbook 3D)."}]}, {"day": 48, "date": "Wed, Jan 27, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Speed Drill: Mixed Arithmetic (20 Questions)", "desc": "Practice accuracy first across Percentages, P&L, Ratios, Time & Work & TSD."}, {"track": "sw", "title": "TCS Technical Interview: Java & OOPs Q&A", "desc": "Prepare crisp answers for OOPs, static/final, String vs StringBuilder & Collections (TCS Guide Sec 4)."}, {"track": "hw", "title": "ISRO / BARC / GATE EC Practice Set 1", "desc": "Solve 20 conceptual & numerical MCQs from Network Theory, EDC & Digital (ECE Govt Guide Sec 2C)."}, {"track": "gov", "title": "UPSC / CDS / AFCAT Focus: Polity, Economy & Defence", "desc": "25 analytical GS MCQs covering Constitutional bodies, Budget & Defence GK (Masterbook 5A–5C)."}]}, {"day": 49, "date": "Thu, Jan 28, 2027", "month": 2, "type": "catchup", "blocks": [{"track": "apt", "title": "Gentle Catch-Up Day: DI & Puzzles Review", "desc": "Revisit 1 Caselet DI and 1 Seating Arrangement puzzle step by step."}, {"track": "sw", "title": "TCS Technical Interview: SQL, APIs & Git Q&A", "desc": "Review DDL/DML/DCL, Joins, Normalization, REST methods & Git commands (TCS Guide Sec 4)."}, {"track": "hw", "title": "ISRO / BARC / GATE EC Practice Set 2", "desc": "Solve 20 MCQs from Analog Circuits, Signals & Control Systems (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "Current Affairs Consolidation: Jan 2027 Full Month", "desc": "Review all Jan 2027 national, international, TN state, sports & science news."}]}, {"day": 50, "date": "Fri, Jan 29, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "TCS NQT Full Simulation: Part A Foundation", "desc": "75-min practice: Numerical (25m) + Verbal (25m) + Reasoning (25m) (TCS Guide Sec 1)."}, {"track": "sw", "title": "TCS NQT Full Simulation: Part B Adv Quant + Coding", "desc": "Practice 15 Adv Quant Qs + 2 Java coding tasks calmly (TCS Guide Sec 1)."}, {"track": "hw", "title": "ISRO / BARC / GATE EC Practice Set 3", "desc": "Solve 20 MCQs from Communication Systems, EMFT & Measurements (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "TNPSC AE / Combined Technical Services Check", "desc": "Review TNPSC CTS Paper-1 (Tamil + Aptitude + GS) & Paper-2 (200 ECE MCQs) pattern (ECE Govt Guide Sec 2D)."}]}, {"day": 51, "date": "Sat, Jan 30, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Mock Analysis: TCS NQT Part A Review", "desc": "Check every incorrect/slow question from Day 50 and note the shortcut."}, {"track": "sw", "title": "Mock Analysis: Optimize Java Coding Solutions", "desc": "Review time/space complexity and edge cases for both coding tasks from Day 50."}, {"track": "hw", "title": "Core ECE Project Pitch: Block Diagram & Debug Story", "desc": "Practice drawing your final-year ECE project block diagram and explaining sensor/IC choices (Hardware Guide p.3)."}, {"track": "gov", "title": "Govt Exam Full Mock 1 (General / Non-Tech)", "desc": "Attempt a 60-minute mixed Quant, Reasoning, English & GS mock test."}]}, {"day": 52, "date": "Sun, Jan 31, 2027", "month": 2, "type": "sunday", "blocks": [{"track": "apt", "title": "Month 2 Milestone: Light Formula & Trick Glance", "desc": "Skim your personal formula notebook for 20 minutes."}, {"track": "sw", "title": "Zoho Internship Pitch: 2-Min Structured Story", "desc": "Practice explaining Zoho CRM, Zoho Sigma, Deluge workflow automation & REST APIs (TCS Guide Sec 4)."}, {"track": "hw", "title": "Industry 4.0 Bridge: Linking Automation to Hardware", "desc": "Prepare talking points connecting CoppeliaSim, UiPath & APIs to smart manufacturing (Hardware Guide p.3)."}, {"track": "gov", "title": "Govt Mock 1 Analysis & Weekly Current Affairs", "desc": "Review mistakes from Govt Mock 1 + Jan 2027 final week CA."}]}, {"day": 53, "date": "Mon, Feb 01, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Revision Cycle 1: Number System, HCF/LCM & Simplification", "desc": "Solve 15 mixed refreshers from Aptitude PDF Section 1A."}, {"track": "sw", "title": "Coding Practice: 2 Array & Hashing Problems", "desc": "Solve two-sum / frequency / subarray problems in Java with clean edge-case checks."}, {"track": "hw", "title": "Core Revision 1: Digital Logic & Sequential Circuits", "desc": "Quick revision of K-Maps, MUX design, Flip-Flops, Counters & Setup/Hold time."}, {"track": "gov", "title": "GS Revision 1: Indian Polity & Constitution", "desc": "Revise Articles, Amendments, Parliament, Judiciary & Constitutional Bodies."}]}, {"day": 54, "date": "Tue, Feb 02, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Revision Cycle 1: Percentages, Ratio & Averages", "desc": "Solve 15 mixed refreshers from Aptitude PDF Section 1B."}, {"track": "sw", "title": "Coding Practice: 2 String & Recursion Problems", "desc": "Solve palindrome/anagram/substring and basic recursion tasks in Java."}, {"track": "hw", "title": "Core Revision 2: EDC, Analog Circuits & Op-Amps", "desc": "Quick revision of Diodes, BJT/MOSFET, Op-Amp virtual ground & 555 Timer."}, {"track": "gov", "title": "GS Revision 2: Ancient, Medieval & Modern History", "desc": "Revise timeline from Indus Valley to 1947 Freedom Struggle."}]}, {"day": 55, "date": "Wed, Feb 03, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Revision Cycle 1: Profit-Loss, SI/CI & Mixtures", "desc": "Solve 15 mixed refreshers from Aptitude PDF Section 1B."}, {"track": "sw", "title": "SQL & JDBC Confidence Drill", "desc": "Write 5 SQL Join/Subquery statements and review JDBC PreparedStatement flow."}, {"track": "hw", "title": "Core Revision 3: Network Theory & Control Systems", "desc": "Quick revision of Thevenin/Norton, RL/RC transients, Routh-Hurwitz & Bode plots."}, {"track": "gov", "title": "GS Revision 3: Indian & World Geography + Economy", "desc": "Revise Indian rivers, monsoon, soils, national parks, RBI policy & GST."}]}, {"day": 56, "date": "Thu, Feb 04, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Revision Cycle 1: Time & Work, Pipes, TSD, Trains & Boats", "desc": "Solve 15 mixed refreshers from Aptitude PDF Section 1C."}, {"track": "sw", "title": "Git, Postman & Debugging Confidence Drill", "desc": "Review Git branch/merge/push, HTTP status codes & debugging steps."}, {"track": "hw", "title": "Core Revision 4: Semiconductor Fab, OSAT & PCBA", "desc": "Quick revision of FEOL/BEOL, Wire Bond vs Flip-Chip, SMT line & ESD/Cleanroom."}, {"track": "gov", "title": "GS Revision 4: Physics, Chemistry & Biology", "desc": "Revise Class 6–10 NCERT science highlights, vitamins, diseases & SI units."}]}, {"day": 57, "date": "Fri, Feb 05, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Revision Cycle 1: Algebra, P&C, Probability & Mensuration", "desc": "Solve 15 mixed refreshers from Aptitude PDF Sections 1D & 1E."}, {"track": "sw", "title": "HR & Behavioral Prep (IT Drives)", "desc": "'Tell me about yourself', why IT after ECE, relocation flexibility & TCS/Zoho/CTS basics (TCS Guide Sec 4)."}, {"track": "hw", "title": "Core Revision 5: Microcontrollers, Protocols & VLSI", "desc": "Quick revision of UART/SPI/I2C, ARM architecture, CMOS inverter & ASIC vs FPGA."}, {"track": "gov", "title": "TNPSC Revision: Units 8, 9 & General Tamil", "desc": "Revise Sangam age, Thirukkural, TN reformers, welfare schemes & Tamil grammar."}]}, {"day": 58, "date": "Sat, Feb 06, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Revision Cycle 1: Data Interpretation (All Chart Types)", "desc": "Solve 3 mixed DI sets (Table, Pie, Line/Caselet) from Aptitude PDF Section 4."}, {"track": "sw", "title": "Resume & GitHub Portfolio Polish (Software)", "desc": "Verify 1-page Times New Roman resume formatting, GitHub links & project bullet points."}, {"track": "hw", "title": "Resume & Lab Polish (Hardware / Core ECE)", "desc": "Tailor core ECE resume version highlighting VLSI/Embedded/Lab tools & final project."}, {"track": "gov", "title": "Banking & SSC Revision: Financial GK & Advance Math", "desc": "Revise RBI terms, banking schemes + Geometry/Trigonometry key formulas."}]}, {"day": 59, "date": "Sun, Feb 07, 2027", "month": 2, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Light 20-Question Mixed Quant Quiz", "desc": "Keep speed steady and focus on zero calculation errors."}, {"track": "sw", "title": "Mock Technical Interview (Software)", "desc": "Answer 10 Java, SQL, REST API & Zoho internship questions out loud."}, {"track": "hw", "title": "Mock Technical Interview (Hardware / Tata Electronics)", "desc": "Answer 10 Digital, Analog, Fab/OSAT & Lab instrument questions out loud."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Final-year project demo rehearsal + Feb 2027 Week 1 current affairs."}]}, {"day": 60, "date": "Mon, Feb 08, 2027", "month": 2, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning Revision 1: Series, Coding, Blood Rel & Direction", "desc": "Solve 15 mixed refreshers from Aptitude PDF Sections 2A–2C."}, {"track": "sw", "title": "TCS NQT Mock 2: Foundation + Coding Practice", "desc": "Practice 1 Array/String coding problem + 15 Foundation MCQs."}, {"track": "hw", "title": "Core Revision 6: Signals, Communication & EMFT", "desc": "Quick revision of Fourier/Laplace/Z-transform, Sampling, AM/FM/PSK & Smith Chart."}, {"track": "gov", "title": "Govt Exam Full Mock 2 (SSC / RRB Pattern)", "desc": "Attempt a 60-minute timed practice test and note accuracy percentage."}]}, {"day": 61, "date": "Tue, Feb 09, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning Revision 2: Seating Arrangements & Puzzles", "desc": "Solve 2 Linear/Circular seating sets + 2 Floor/Box puzzles (Aptitude PDF 2D–2E)."}, {"track": "sw", "title": "Zoho Coding Practice: 2 Logical Matrix/String Tasks", "desc": "Focus on clean, bug-free logic without relying on complex libraries."}, {"track": "hw", "title": "Core ECE MCQ Drill 1: Digital, Analog & EDC (30 Qs)", "desc": "Practice ISRO/BARC/RRB JE/TNPSC AE style objective questions."}, {"track": "gov", "title": "Govt Mock 2 Analysis & Static GK Refresh", "desc": "Analyze mistakes from Day 60 mock + revise National Parks, Awards & Books."}]}, {"day": 62, "date": "Wed, Feb 10, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning Revision 3: Syllogism, Statements & Analytical", "desc": "Solve 15 questions on Syllogisms, Data Sufficiency & Input-Output (Aptitude PDF 2F–2G)."}, {"track": "sw", "title": "Cognizant Practice: SQL, Debugging & Cloud MCQs", "desc": "Solve 10 SQL/code-output snippets and review basic cloud/SDLC terms."}, {"track": "hw", "title": "Core ECE MCQ Drill 2: Signals, Control & Comm (30 Qs)", "desc": "Practice objective numericals on LTI systems, stability & digital modulation."}, {"track": "gov", "title": "TNPSC Previous Year Paper Practice (50 Qs)", "desc": "Solve 50 mixed Unit 1–10 questions from a past TNPSC Group 2/4 paper."}]}, {"day": 63, "date": "Thu, Feb 11, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Verbal Revision: Grammar, Vocabulary & Reading", "desc": "1 RC passage + 10 Error Spotting, Voice/Narration & Cloze Test items (Aptitude PDF 3)."}, {"track": "sw", "title": "DSA Core Refresh: Sorting, Searching, Stack & Queue", "desc": "Review Binary Search, Merge Intervals, Balanced Parentheses & Sliding Window."}, {"track": "hw", "title": "Core ECE MCQ Drill 3: Network, Measurements & Microprocessors", "desc": "Practice 30 objective questions on Bridges, CRO, 8085/8051 & Theorems."}, {"track": "gov", "title": "SSC Previous Year Paper Practice (50 Qs)", "desc": "Solve 50 mixed Quant, Reasoning, English & GA questions from an SSC paper."}]}, {"day": 64, "date": "Fri, Feb 12, 2027", "month": 3, "type": "catchup", "blocks": [{"track": "apt", "title": "Gentle Catch-Up Day: Slow & Steady Formula Check", "desc": "Revisit any formulas in Mensuration, P&C, or SI/CI that felt rusty."}, {"track": "sw", "title": "Gentle Catch-Up Day: Java & SQL Cheat-Sheet", "desc": "Read through your handwritten Java OOPs, Collections & SQL notes calmly."}, {"track": "hw", "title": "Tata Electronics Mock Interview Prep", "desc": "Review Cleanroom ISO classes, ESD safety, Fab steps & OSAT packaging Q&A."}, {"track": "gov", "title": "Current Affairs: Feb 2027 Weeks 1–2 Roundup", "desc": "Consolidate Feb 2027 current affairs and Union Budget highlights."}]}, {"day": 65, "date": "Sat, Feb 13, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "TCS NQT Mock 3: Foundation Speed & Accuracy", "desc": "Practice solving 20 Numerical + 20 Reasoning Qs within 50 minutes."}, {"track": "sw", "title": "TCS NQT Coding 3: 1 Moderate + 1 Advanced Problem", "desc": "Practice array/string manipulation + HashMap/DP problem in Java."}, {"track": "hw", "title": "Hardware Troubleshooting Scenarios", "desc": "Walk through debugging a dead PCB power rail and a noisy I2C/SPI sensor bus."}, {"track": "gov", "title": "Banking Prelims Sectional Practice", "desc": "20-min Quant (Simplification/DI) + 20-min Reasoning (Puzzles/Syllogism)."}]}, {"day": 66, "date": "Sun, Feb 14, 2027", "month": 3, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Analyze TCS NQT Mock 3", "desc": "Review time spent per section and note 3 improvement takeaways."}, {"track": "sw", "title": "GitHub & LinkedIn Profile Check", "desc": "Ensure your GitHub (Nelsi20) projects and LinkedIn profile match your resume."}, {"track": "hw", "title": "Light Revision: Core ECE Formula Notebook", "desc": "Skim key formulas across all 10 ECE subjects without pressure."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Check project report formatting + Feb 2027 Week 2 CA."}]}, {"day": 67, "date": "Mon, Feb 15, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Advanced Quant Practice: P&C, Probability & Caselet DI", "desc": "Solve 15 higher-level quantitative questions for TCS Digital/Prime & Banking."}, {"track": "sw", "title": "System Flow Walkthrough: Frontend to Database", "desc": "Practice drawing and explaining HTML/JS -> REST API (JSON) -> Java JDBC -> SQL DB."}, {"track": "hw", "title": "ECE Govt Technical Mock 1 (50 MCQs)", "desc": "Mixed 50-question test across all 10 unified ECE subjects (ECE Govt Guide Sec 3)."}, {"track": "gov", "title": "TNPSC Group 2/4 Full GS + Aptitude Practice (50 Qs)", "desc": "Practice 35 General Studies (Units 1–9) + 15 Unit 10 Aptitude questions."}]}, {"day": 68, "date": "Tue, Feb 16, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "DI & Data Sufficiency Deep Practice", "desc": "Solve 2 Multi-chart DI sets + 5 Data Sufficiency questions."}, {"track": "sw", "title": "Zoho Final Coding Drill: Pattern + Array + OOP", "desc": "Write 1 pattern program and 1 array frequency/sorting program cleanly."}, {"track": "hw", "title": "ECE Govt Mock 1 Analysis", "desc": "Review every missed ECE technical concept and revise the corresponding formula."}, {"track": "gov", "title": "General Tamil (Part A) Full Revision", "desc": "Revise Ilakkanam rules, Thirukkural 25 chapters & Tamil scholars (Masterbook p.7)."}]}, {"day": 69, "date": "Wed, Feb 17, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Arithmetic Mixed Drill: 25 Questions", "desc": "Cover all 9 core arithmetic topics in one balanced sitting."}, {"track": "sw", "title": "Cognizant Final Drill: Debugging + SQL + Java", "desc": "Practice 5 code-fixing snippets + 5 SQL queries."}, {"track": "hw", "title": "VLSI & Semiconductor Fab Deep Recap", "desc": "Review CMOS VTC, static/dynamic power, photolithography, ion implantation & CMP."}, {"track": "gov", "title": "SSC / RRB Full Sectional: Reasoning & Quant (50 Qs)", "desc": "25 Reasoning + 25 Quantitative Aptitude mixed practice."}]}, {"day": 70, "date": "Thu, Feb 18, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning Mixed Drill: 25 Questions", "desc": "Cover Series, Coding, Blood Relations, Seating, Puzzles & Syllogisms."}, {"track": "sw", "title": "TCS Technical + HR Mock Q&A", "desc": "Practice answering 15 common TCS interview questions on Java, SQL, Zoho & HR."}, {"track": "hw", "title": "OSAT, PCBA & Lab Instruments Deep Recap", "desc": "Review Wire Bond vs Flip-Chip, BGA/SiP, SMT reflow, DSO & Logic Analyzer."}, {"track": "gov", "title": "SSC / RRB Full Sectional: English & General Awareness (50 Qs)", "desc": "25 English Comprehension + 25 History/Polity/Science/GK questions."}]}, {"day": 71, "date": "Fri, Feb 19, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Speed Math & Approximation Drill", "desc": "15-minute warm-up on squares, cubes, fractions, percentages & BODMAS."}, {"track": "sw", "title": "Coding Confidence: 2 Standard Array/String Tasks", "desc": "Solve 2 classic TCS NQT Coding Question-1 problems with zero syntax mistakes."}, {"track": "hw", "title": "Embedded Systems & Protocols Deep Recap", "desc": "Review Microprocessor vs Microcontroller, Interrupts, Watchdog, UART, SPI, I2C & PWM."}, {"track": "gov", "title": "Polity & Modern History Rapid Revision", "desc": "Revise Fundamental Rights, Parliament, Amendments & 1885–1947 Freedom Movement."}]}, {"day": 72, "date": "Sat, Feb 20, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "TCS NQT Mock 4: Full Pattern Simulation", "desc": "Complete Part A + Part B simulation at a calm, steady pace."}, {"track": "sw", "title": "TCS NQT Mock 4: Coding Review & Edge Cases", "desc": "Test your Java code against empty, single-element and negative inputs."}, {"track": "hw", "title": "Digital, Analog & Network Theory Deep Recap", "desc": "Review Universal gates, Flip-flops, Zener, Op-Amp virtual ground & KCL/KVL."}, {"track": "gov", "title": "Geography, Economy & Environment Rapid Revision", "desc": "Revise Rivers, Monsoon, RBI Monetary Policy, GST & National Parks."}]}, {"day": 73, "date": "Sun, Feb 21, 2027", "month": 3, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: TCS NQT Mock 4 Takeaways", "desc": "Note accuracy rate and review any skipped questions."}, {"track": "sw", "title": "Portfolio & Portal Readiness Check", "desc": "Verify TCS NextStep registration details, certificates & resume PDF."}, {"track": "hw", "title": "Light Revision: Final-Year Project Pitch Rehearsal", "desc": "Rehearse explaining your project problem statement, hardware & results in 2 minutes."}, {"track": "gov", "title": "ECE Final Project & Weekly Current Affairs", "desc": "Final-year project review prep + Feb 2027 Week 3 current affairs."}]}, {"day": 74, "date": "Mon, Feb 22, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant Topic Polish: Time-Speed-Distance & Time-Work", "desc": "Solve 12 mixed word problems on Trains, Boats, Pipes & Efficiency."}, {"track": "sw", "title": "Java OOPs & Collections Rapid Recap", "desc": "Review 4 OOP pillars, Exception Handling, ArrayList, HashMap & StringBuilder."}, {"track": "hw", "title": "ECE Govt Technical Mock 2 (50 MCQs)", "desc": "50 mixed objective questions for ISRO, BARC, RRB JE & TNPSC AE."}, {"track": "gov", "title": "General Science Rapid Revision (Physics & Chemistry)", "desc": "Revise Light, Electricity, Magnetism, Acids/Bases, Metals & Everyday Chemistry."}]}, {"day": 75, "date": "Tue, Feb 23, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant Topic Polish: Percentages, P&L, SI/CI & Ratio", "desc": "Solve 12 mixed commercial arithmetic problems."}, {"track": "sw", "title": "SQL, REST API, JSON & Git Rapid Recap", "desc": "Review Joins, GROUP BY, HTTP methods, OAuth & Git commands."}, {"track": "hw", "title": "ECE Govt Mock 2 Analysis", "desc": "Check weak areas across Signals, Control, EMFT & Communication."}, {"track": "gov", "title": "General Science Rapid Revision (Biology & Computer)", "desc": "Revise Human Systems, Vitamins, Diseases, CPU/Memory, Protocols & Cyber Security."}]}, {"day": 76, "date": "Wed, Feb 24, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Quant Topic Polish: Number System, Mensuration & Stats", "desc": "Solve 12 mixed questions on Divisibility, 2D/3D Mensuration & Mean/SD."}, {"track": "sw", "title": "Zoho Interview & Coding Walkthrough", "desc": "Practice explaining your code logic step-by-step on paper/whiteboard."}, {"track": "hw", "title": "Tata Electronics Role & Shop-Floor Readiness", "desc": "Review semiconductor fab/OSAT workflow, cleanroom discipline, ESD & 5-Why RCA."}, {"track": "gov", "title": "Govt Exam Full Mock 3 (Mixed Central/State)", "desc": "60-minute full mock covering Quant, Reasoning, English & General Studies."}]}, {"day": 77, "date": "Thu, Feb 25, 2027", "month": 3, "type": "catchup", "blocks": [{"track": "apt", "title": "Gentle Catch-Up Day: Revisit Any Pending Topic", "desc": "Use today to finish or review any topic you missed earlier in Month 3."}, {"track": "sw", "title": "Gentle Catch-Up Day: Clean Java + SQL Practice", "desc": "Write 1 clean Java program and 3 SQL queries at an unhurried pace."}, {"track": "hw", "title": "Gentle Catch-Up Day: Revisit Any Core ECE Module", "desc": "Skim your handwritten notes for Digital, Analog, Fab/OSAT & Embedded."}, {"track": "gov", "title": "Current Affairs: Feb 2027 Full Month Consolidation", "desc": "Review all Feb 2027 national, international, TN state & science current affairs."}]}, {"day": 78, "date": "Fri, Feb 26, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Reasoning Topic Polish: Arrangements & Puzzles", "desc": "Solve 1 Circular Seating + 1 Floor/Scheduling Puzzle calmly."}, {"track": "sw", "title": "Cognizant Interview & Automata Fix Recap", "desc": "Review debugging common loop/array off-by-one errors and SDLC/Cloud basics."}, {"track": "hw", "title": "Hardware Circuit & Diagram Drawing Practice", "desc": "Practice drawing CMOS inverter, Op-Amp inverting/non-inverting & UART/SPI framing."}, {"track": "gov", "title": "TNPSC Units 8 & 9 + Thirukkural Final Recap", "desc": "Revise key archaeological sites, freedom fighters, reformers & TN HDI facts."}]}, {"day": 79, "date": "Sat, Feb 27, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Verbal Topic Polish: RC, Grammar & Para Jumbles", "desc": "Solve 1 RC passage + 10 grammar/vocabulary questions."}, {"track": "sw", "title": "Zoho Internship & Project Cross-Questioning Prep", "desc": "Prepare answers for 'What challenges did you face in Zoho Sigma/Deluge?'."}, {"track": "hw", "title": "Core ECE Lab & Practical Q&A Recap", "desc": "Review CRO/DSO probes, DMM continuity/diode mode, Function Generator & Logic Analyzer."}, {"track": "gov", "title": "Banking & Defence GK Recap", "desc": "Revise RBI monetary policy rates, digital payments & Indian Defence commands/exercises."}]}, {"day": 80, "date": "Sun, Feb 28, 2027", "month": 3, "type": "sunday", "blocks": [{"track": "apt", "title": "Weekly Review: Light 15-Question Mixed Quiz", "desc": "Relaxed confidence-building practice across Quant & Reasoning."}, {"track": "sw", "title": "Resume Check: Software Version", "desc": "Proofread every line of your 1-page Times New Roman IT resume."}, {"track": "hw", "title": "Resume Check: Core ECE Version", "desc": "Proofread every line of your 1-page Times New Roman Hardware/ECE resume."}, {"track": "gov", "title": "ECE Final Project & Feb 2027 Final Check", "desc": "Ensure final-year project files and review readiness are completely in place."}]}, {"day": 81, "date": "Mon, Mar 01, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "TCS NQT Final Practice Set (Part A + B)", "desc": "Solve 20 mixed Numerical, Verbal, Reasoning & Advanced Quant questions."}, {"track": "sw", "title": "TCS NQT Final Coding Practice", "desc": "Solve 1 Array/String task + 1 HashMap/Sorting task cleanly in Java."}, {"track": "hw", "title": "Core ECE Final Quiz 1: Digital, Analog, EDC & Network", "desc": "25 mixed objective questions from Module 1 & ECE Govt Core."}, {"track": "gov", "title": "Govt Exam Final Practice 1: Polity, History & Geography", "desc": "30 rapid-fire MCQs across core General Studies subjects."}]}, {"day": 82, "date": "Tue, Mar 02, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Zoho Final Aptitude & Puzzle Set", "desc": "Solve 8 logical puzzles and pseudocode tracing questions."}, {"track": "sw", "title": "Zoho Final Coding Practice", "desc": "Solve 2 string/pattern/array programs without built-in shortcuts."}, {"track": "hw", "title": "Core ECE Final Quiz 2: Fab, OSAT, PCBA & Cleanroom", "desc": "25 mixed questions tailored for Tata Electronics & manufacturing roles."}, {"track": "gov", "title": "Govt Exam Final Practice 2: Science, Economy & Static GK", "desc": "30 rapid-fire MCQs across General Science, RBI/Budget & Static GK."}]}, {"day": 83, "date": "Wed, Mar 03, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Cognizant Final Aptitude & Verbal Set", "desc": "Solve 20 mixed Quant, Logical & English comprehension questions."}, {"track": "sw", "title": "Cognizant Final Tech Practice", "desc": "Review 5 SQL queries, 5 debugging snippets & Java OOPs concepts."}, {"track": "hw", "title": "Core ECE Final Quiz 3: Embedded, VLSI, Signals & Comm", "desc": "25 mixed objective questions from Module 3 & ECE Govt Core."}, {"track": "gov", "title": "TNPSC Final Practice: Unit 8, Unit 9 & Tamil", "desc": "30 rapid-fire MCQs on Tamil Nadu heritage, administration & General Tamil."}]}, {"day": 84, "date": "Thu, Mar 04, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Master Formula Sheet Read-Through (Quant)", "desc": "Calmly read all arithmetic, algebra, P&C, probability & mensuration formulas."}, {"track": "sw", "title": "Master Tech Cheat-Sheet Read-Through", "desc": "Calmly review Java, DSA complexity, SQL, REST API, JDBC & Git notes."}, {"track": "hw", "title": "Master Hardware Cheat-Sheet Read-Through", "desc": "Calmly review Digital/Analog, Fab/OSAT/PCB & Microcontroller/VLSI notes."}, {"track": "gov", "title": "Current Affairs: Dec 2026 – Mar 2027 Top 50 Highlights", "desc": "Review your master list of top 50 current affairs across all 3 months."}]}, {"day": 85, "date": "Fri, Mar 05, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Light Speed Warm-Up: 15 Arithmetic Questions", "desc": "Relaxed accuracy check across favorite arithmetic chapters."}, {"track": "sw", "title": "HR & Behavioral Final Rehearsal (Software)", "desc": "Rehearse 'Tell me about yourself', strengths, internship learnings & career goals."}, {"track": "hw", "title": "HR & Technical Final Rehearsal (Hardware)", "desc": "Rehearse 'Why semiconductor/core electronics?' & final-year ECE project role."}, {"track": "gov", "title": "Light General Awareness Warm-Up: 25 MCQs", "desc": "Relaxed mixed quiz across Polity, History, Science & GK."}]}, {"day": 86, "date": "Sat, Mar 06, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Light Speed Warm-Up: 15 Reasoning Questions", "desc": "Relaxed accuracy check across Series, Coding, Blood Relations & Syllogisms."}, {"track": "sw", "title": "Code & Internship Walkthrough Rehearsal", "desc": "Practice explaining Zoho CRM/Sigma/Deluge & 1 Java program calmly."}, {"track": "hw", "title": "Circuit & Lab Walkthrough Rehearsal", "desc": "Practice explaining Op-Amp, CMOS, UART/I2C & DSO/Multimeter checks."}, {"track": "gov", "title": "English & Verbal Light Warm-Up", "desc": "Read 1 short passage and review 10 grammar/vocabulary rules."}]}, {"day": 87, "date": "Sun, Mar 07, 2027", "month": 3, "type": "sunday", "blocks": [{"track": "apt", "title": "Rest & Light Glance: 10-Min Formula Review", "desc": "Keep Sunday light and stress-free."}, {"track": "sw", "title": "Drive & Portal Checklist", "desc": "Check TCS NextStep, Zoho/Cognizant career portals, LinkedIn & GitHub."}, {"track": "hw", "title": "Core Drive & Portal Checklist", "desc": "Check Tata Electronics career portal, GATE/ISRO/BARC/TNPSC updates."}, {"track": "gov", "title": "ECE Final Project & Relaxed Rest", "desc": "Organize final-year project notes and take a well-deserved break."}]}, {"day": 88, "date": "Mon, Mar 08, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Confidence Set: 10 Favorite Quant & DI Questions", "desc": "Solve 10 problems you enjoy to reinforce confidence."}, {"track": "sw", "title": "Confidence Set: 1 Clean Java + 1 Clean SQL Task", "desc": "Write and verify 1 Java program and 1 SQL query."}, {"track": "hw", "title": "Confidence Set: Sketch Key ECE Block Diagrams", "desc": "Draw Semiconductor Fab-to-OSAT flow and Microcontroller interfacing diagram."}, {"track": "gov", "title": "Confidence Set: 20 Mixed Govt Exam MCQs", "desc": "Solve 20 questions across GS, Science & Tamil/English."}]}, {"day": 89, "date": "Tue, Mar 09, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Final Gentle Polish: Weakest 2 Aptitude Topics", "desc": "Review 5 basic examples from any 2 chapters you want extra comfort with."}, {"track": "sw", "title": "Final Gentle Polish: Resume & Certificates Folder", "desc": "Organize PDF copies of resumes, marksheets & Zoho internship certificate."}, {"track": "hw", "title": "Final Gentle Polish: Core ECE Key Definitions", "desc": "Skim key definitions in Digital, Analog, VLSI, Fab & Lab Instruments."}, {"track": "gov", "title": "Final Gentle Polish: Upcoming Exam Calendar Check", "desc": "Note upcoming 2027 notification windows for TNPSC, SSC, Banking, RRB & ECE PSUs."}]}, {"day": 90, "date": "Wed, Mar 10, 2027", "month": 3, "type": "weekday", "blocks": [{"track": "apt", "title": "Day 90 Milestone! 15-Min Celebration Quiz", "desc": "Complete a fun 10-question mixed quiz and celebrate 90 days of consistency!"}, {"track": "sw", "title": "Day 90 Milestone! Software Readiness Check", "desc": "Review your 90-day progress in Java, DSA, SQL, APIs, Git & placement prep."}, {"track": "hw", "title": "Day 90 Milestone! Hardware Readiness Check", "desc": "Review your 90-day progress in Digital/Analog, Fab/OSAT/PCB, Embedded & VLSI."}, {"track": "gov", "title": "Day 90 Milestone! Next-Phase Action Plan", "desc": "Plan your post-March mock test & application routine with confidence."}]}];
+
+const TRACK_LABELS = {
+  apt: "Block 1 • Aptitude & Verbal",
+  sw:  "Block 2 • Software (TCS/Zoho/CTS)",
+  hw:  "Block 3 • Hardware & Core ECE",
+  gov: "Block 4 • Govt Exams & Project"
+};
+
+const STORAGE_KEY = "nelsi_90day_schedule_v1";
+const NOTES_KEY = "nelsi_90day_notes_v1";
+
+let completedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let notesMap = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}");
+let currentMonth = "all";
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
+  localStorage.setItem(NOTES_KEY, JSON.stringify(notesMap));
+}
+
+function toggleBlock(dayNum, blockIdx) {
+  const key = `${dayNum}-${blockIdx}`;
+  if (completedMap[key]) {
+    delete completedMap[key];
+  } else {
+    completedMap[key] = true;
+  }
+  saveState();
+  updateStats();
+  renderDays();
+}
+
+function toggleWholeDay(dayNum) {
+  const allDone = [0, 1, 2, 3].every(idx => !!completedMap[`${dayNum}-${idx}`]);
+  [0, 1, 2, 3].forEach(idx => {
+    const key = `${dayNum}-${idx}`;
+    if (allDone) {
+      delete completedMap[key];
+    } else {
+      completedMap[key] = true;
+    }
+  });
+  saveState();
+  updateStats();
+  renderDays();
+}
+
+function updateNote(dayNum, val) {
+  if (val.trim() === "") {
+    delete notesMap[dayNum];
+  } else {
+    notesMap[dayNum] = val;
+  }
+  saveState();
+}
+
+function setMonth(monthVal, btnEl) {
+  currentMonth = monthVal;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderDays();
+}
+
+function updateStats() {
+  let totalBlocks = SCHEDULE.length * 4;
+  let totalDone = 0;
+  let daysCompleted = 0;
+
+  const trackTotals = { apt: 0, sw: 0, hw: 0, gov: 0 };
+  const trackDone = { apt: 0, sw: 0, hw: 0, gov: 0 };
+
+  SCHEDULE.forEach(d => {
+    let dayDoneCount = 0;
+    d.blocks.forEach((b, idx) => {
+      trackTotals[b.track]++;
+      if (completedMap[`${d.day}-${idx}`]) {
+        totalDone++;
+        dayDoneCount++;
+        trackDone[b.track]++;
+      }
+    });
+    if (dayDoneCount === 4) daysCompleted++;
+  });
+
+  const overallPct = Math.round((totalDone / totalBlocks) * 100);
+  const aptPct = Math.round((trackDone.apt / trackTotals.apt) * 100);
+  const swPct  = Math.round((trackDone.sw  / trackTotals.sw)  * 100);
+  const hwPct  = Math.round((trackDone.hw  / trackTotals.hw)  * 100);
+  const govPct = Math.round((trackDone.gov / trackTotals.gov) * 100);
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Overall Progress</span>
+        <span class="stat-val">${overallPct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${overallPct}%; background:#2563eb;"></div></div>
+      <div class="stat-sub">${totalDone} / ${totalBlocks} blocks &bull; ${daysCompleted} / 90 full days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Aptitude &amp; Verbal</span>
+        <span class="stat-val" style="color:#0369a1;">${aptPct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${aptPct}%; background:#0284c7;"></div></div>
+      <div class="stat-sub">${trackDone.apt} / ${trackTotals.apt} sessions completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Software (TCS/Zoho/CTS)</span>
+        <span class="stat-val" style="color:#15803d;">${swPct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${swPct}%; background:#16a34a;"></div></div>
+      <div class="stat-sub">${trackDone.sw} / ${trackTotals.sw} sessions completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Hardware &amp; Core ECE</span>
+        <span class="stat-val" style="color:#b45309;">${hwPct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${hwPct}%; background:#d97706;"></div></div>
+      <div class="stat-sub">${trackDone.hw} / ${trackTotals.hw} sessions completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">Govt Exams &amp; Project</span>
+        <span class="stat-val" style="color:#6d28d9;">${govPct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${govPct}%; background:#7c3aed;"></div></div>
+      <div class="stat-sub">${trackDone.gov} / ${trackTotals.gov} sessions completed</div>
+    </div>
+  `;
+}
+
+function getNextUnfinishedDay() {
+  for (const d of SCHEDULE) {
+    const isDone = [0, 1, 2, 3].every(idx => !!completedMap[`${d.day}-${idx}`]);
+    if (!isDone) return d.day;
+  }
+  return 90;
+}
+
+function renderDays() {
+  const trackVal = document.getElementById("trackFilter").value;
+  const statusVal = document.getElementById("statusFilter").value;
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const nextDay = getNextUnfinishedDay();
+
+  const container = document.getElementById("daysContainer");
+  let html = "";
+  let visibleCount = 0;
+
+  SCHEDULE.forEach(d => {
+    if (currentMonth !== "all" && String(d.month) !== currentMonth) return;
+
+    const doneCount = [0, 1, 2, 3].filter(idx => !!completedMap[`${d.day}-${idx}`]).length;
+    const isDayComplete = doneCount === 4;
+
+    if (statusVal === "completed" && !isDayComplete) return;
+    if (statusVal === "pending" && isDayComplete) return;
+
+    const matchingBlocks = d.blocks
+      .map((b, idx) => ({ ...b, idx }))
+      .filter(b => {
+        if (trackVal !== "all" && b.track !== trackVal) return false;
+        if (query) {
+          const hay = `${d.date} day ${d.day} ${b.title} ${b.desc} ${notesMap[d.day] || ""}`.toLowerCase();
+          return hay.includes(query);
+        }
+        return true;
+      });
+
+    if (matchingBlocks.length === 0) return;
+    visibleCount++;
+
+    let cardClasses = ["day-card"];
+    if (d.type === "sunday") cardClasses.push("sunday-card");
+    if (d.type === "catchup") cardClasses.push("catchup-card");
+    if (isDayComplete) cardClasses.push("day-complete");
+    if (d.day === nextDay) cardClasses.push("today-highlight");
+
+    let specialTag = "";
+    if (d.type === "sunday") specialTag += `<span class="tag tag-sunday">Sunday Review &amp; Project</span>`;
+    if (d.type === "catchup") specialTag += `<span class="tag tag-catchup">Gentle Catch-Up Day</span>`;
+    if (d.day === nextDay && !isDayComplete) specialTag += `<span class="tag tag-today">Up Next</span>`;
+    if (isDayComplete) specialTag += `<span class="tag tag-done">Completed</span>`;
+
+    const noteVal = (notesMap[d.day] || "").replace(/"/g, "&quot;");
+
+    html += `
+      <article class="${cardClasses.join(" ")}" id="day-card-${d.day}">
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-badge">Day ${d.day}</span>
+            <span class="day-date">${d.date}</span>
+            ${specialTag}
+          </div>
+          <div class="day-actions">
+            <span class="day-progress-txt">${doneCount} / 4 Done</span>
+            <button class="mark-all-btn" onclick="toggleWholeDay(${d.day})">
+              ${isDayComplete ? "Unmark Day" : "Mark All 4 Done"}
+            </button>
+          </div>
+        </div>
+        <div class="blocks-grid">
+          ${matchingBlocks.map(b => {
+            const isChecked = !!completedMap[`${d.day}-${b.idx}`];
+            return `
+              <div class="block-item ${isChecked ? "checked" : ""}" onclick="toggleBlock(${d.day}, ${b.idx})">
+                <input type="checkbox" class="block-checkbox" ${isChecked ? "checked" : ""} onclick="event.stopPropagation(); toggleBlock(${d.day}, ${b.idx})">
+                <div class="block-content">
+                  <span class="track-pill track-${b.track}">${TRACK_LABELS[b.track]}</span>
+                  <div class="block-title">${b.title}</div>
+                  <div class="block-desc">${b.desc}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div class="day-note-bar">
+          <input type="text" class="note-input" placeholder="Add a quick note or reminder for Day ${d.day} (auto-saved)..." value="${noteVal}" oninput="updateNote(${d.day}, this.value)">
+        </div>
+      </article>
+    `;
+  });
+
+  if (visibleCount === 0) {
+    html = `<div class="empty-state">No study days match your current filter. Try clearing the search box or switching to "All 90 Days".</div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function jumpToNextUnfinished() {
+  currentMonth = "all";
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.month === "all");
+  });
+  document.getElementById("trackFilter").value = "all";
+  document.getElementById("statusFilter").value = "all";
+  document.getElementById("searchInput").value = "";
+  renderDays();
+
+  const targetDay = getNextUnfinishedDay();
+  const el = document.getElementById(`day-card-${targetDay}`);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function exportProgress() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    completedMap,
+    notesMap
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "nelsi_90day_study_backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importProgress(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.completedMap) completedMap = data.completedMap;
+      if (data.notesMap) notesMap = data.notesMap;
+      saveState();
+      updateStats();
+      renderDays();
+      alert("Your study progress and notes have been restored!");
+    } catch (err) {
+      alert("Invalid backup file. Please select a valid JSON backup.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+updateStats();
+renderDays();
+</script>
+</body>
+</html>
